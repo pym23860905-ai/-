@@ -3,7 +3,7 @@
    · 모바일 하단 고정 바 스크롤 토글
    · PC 좌측 세로 목차 스크롤스파이 · GNB 활성 · 하단 밴드 진입 시 페이드아웃 · 겹침 가드
    · 내비게이션 드로어(스크림·포커스 트랩·ESC)
-   · 네이티브 <dialog> 모달 6종 (백드롭·×·ESC 닫기 · 스크롤 잠금)
+   · 네이티브 <dialog> 모달 8종 (백드롭·×·ESC 닫기 · 스크롤 잠금)
    · 업종 솔루션 탭 필터 · 음료 카테고리 필터 + 음료 상세 · 플랜 전환 탭 · 3문항 진단 위저드
    ========================================================================== */
 (function () {
@@ -245,6 +245,16 @@
     if (moreBtn) {
       e.preventDefault();
       applyIndustry(moreBtn.getAttribute('data-industry-more'));
+      return;
+    }
+    /* 다른 모달로 전환 (예: 캡슐 상세 → 32가지 음료) — 열린 모달을 닫고 대상 모달을 연다 */
+    var switchBtn = e.target.closest('[data-switch-dialog]');
+    if (switchBtn) {
+      e.preventDefault();
+      var fromDlg = switchBtn.closest('dialog');
+      var toDlg = document.getElementById(switchBtn.getAttribute('data-switch-dialog'));
+      if (fromDlg && fromDlg.open) closeDialog(fromDlg);
+      if (toDlg) openDialog(toDlg);
       return;
     }
     var openBtn = e.target.closest('[data-open-dialog]');

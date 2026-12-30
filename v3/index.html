@@ -47,13 +47,13 @@
   </div>
 </header>
 
-<!-- ============ 우측 가장자리 공식 채널 레일 — 유튜브 #FF0000 · 네이버 블로그 #03C75A (PC·모바일 공통 고정) ============ -->
+<!-- ============ 우측 가장자리 공식 채널 레일 — 유튜브 #AE4A44 · 네이버 블로그 #4A8766 저채도 뮤트 톤 (PC·모바일 공통 고정, PC 36px · MO 32px) ============ -->
 <nav class="sns-rail" aria-label="공식 채널">
   <a class="sns-rail-btn sns-yt" href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg" target="_blank" rel="noopener" aria-label="유튜브 카이원 채널" title="유튜브 · All About Capsule 카이원">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.1 6.7v10.6L18.5 12z" fill="#fff"/></svg>
   </a>
   <a class="sns-rail-btn sns-blog" href="https://blog.naver.com/zerom2023" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그 · All About Capsule 카이원">
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5.2" y="3.6" width="4.5" height="16.6" rx="2.25" fill="#fff"/><circle cx="13.2" cy="14.2" r="5.9" fill="#fff"/><circle cx="13.8" cy="14.2" r="2.7" fill="#03C75A"/></svg>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5.2" y="3.6" width="4.5" height="16.6" rx="2.25" fill="#fff"/><circle cx="13.2" cy="14.2" r="5.9" fill="#fff"/><circle cx="13.8" cy="14.2" r="2.7" fill="#4A8766"/></svg>
   </a>
 </nav>
 
@@ -129,9 +129,9 @@
   </picture>
   <div class="copy">
     <h2 class="t">좋은 커피, <span class="mb-line">더 간결하게.</span></h2>
-    <p class="st"><button class="st-kw" type="button" data-open-dialog="dlg-product" aria-haspopup="dialog">캡슐 하나로 <span class="kw-arr" aria-hidden="true">↗</span></button> 시작하는 새로운 일상</p>
+    <p class="st"><button class="st-kw" type="button" data-open-dialog="dlg-capsule" aria-haspopup="dialog">캡슐 하나로 <span class="kw-arr" aria-hidden="true">↗</span></button> 시작하는 새로운 일상</p>
     <div class="btns">
-      <button class="btn btn-line" type="button" data-open-dialog="dlg-product" aria-haspopup="dialog">제품 상세 보기</button>
+      <button class="btn btn-line" type="button" data-open-dialog="dlg-capsule" aria-haspopup="dialog">제품 상세 보기</button>
     </div>
   </div>
 </section>
@@ -289,7 +289,7 @@
 </aside>
 
 <!-- ============================================================
-     네이티브 <dialog> 모달 6종
+     네이티브 <dialog> 모달 8종 (업종 · 코르도 스펙 · 캡슐 · 음료 · 음료 상세 · 상생 · 진단 · 안내)
      ============================================================ -->
 
 <!-- ① 업종 솔루션 3종 (카페·베이커리·샵인샵) — 05 화보의 업종 버튼에서 해당 업종이 활성화된 채로 열림 -->
@@ -476,6 +476,63 @@
   </div>
 </dialog>
 
+<!-- ②-b 코르도 대용량 캡슐 상세 — 03 캡슐 화보 발췌 + 핵심 스펙 5행 + 공식 4분류 구성표(단품 20종) -->
+<dialog class="dlg dlg--capsule" id="dlg-capsule" aria-labelledby="capsuleTitle">
+  <button class="icon-close dlg-close" type="button" data-close-dialog aria-label="닫기"><span></span><span></span></button>
+  <div class="dlg-scroll">
+    <div class="dlg-body">
+      <p class="d-kicker">CORDO · PREMIUM CAPSULE</p>
+      <h2 class="d-title" id="capsuleTitle">캡슐 한 알에 담은<br>카페 퀄리티.</h2>
+      <p class="d-lead">코르도가 만드는 한 잔의 차이는 캡슐에서 시작됩니다. 카이원이 직접 개발한 대용량 캡슐 한 알에 카페 메뉴판을 그대로 담았습니다.</p>
+
+      <div class="prod-grid">
+        <figure class="prod-media prod-media--capsule">
+          <img src="assets/img/capsule_03_detail.jpg" alt="CORDO PREMIUM이 새겨진 노란 뚜껑과 초록·하늘색까지, 햇살 아래 놓인 코르도 대용량 캡슐" width="860" height="670" loading="lazy">
+          <figcaption>CORDO PREMIUM · CAPSULE</figcaption>
+        </figure>
+        <div class="prod-info">
+          <table class="d-table spec-table">
+            <caption>CORDO CAPSULE 핵심 스펙</caption>
+            <tbody>
+              <tr><th scope="row">원산지·제조</th><td>대한민국 제조</td></tr>
+              <tr><th scope="row">개발</th><td>카이원 독자 개발</td></tr>
+              <tr><th scope="row">추출 규격</th><td>16온즈 추출 대응</td></tr>
+              <tr><th scope="row">한 알의 구성</th><td>부재료 없이 한 알</td></tr>
+              <tr><th scope="row">메뉴 수</th><td>단품 20종 + 교차믹스 12종 = 총 32가지 메뉴</td></tr>
+            </tbody>
+          </table>
+          <ul class="prod-points">
+            <li>한 알이 곧 한 잔 — 원두를 갈고 계량하는 과정 없이 캡슐과 물, 얼음만으로 완성됩니다.</li>
+            <li>16온즈 큰 컵까지 그대로 — 대용량 한 잔도 흔들림 없는 농도로 뽑아냅니다.</li>
+            <li>단품 20종이 기본 — 커피 4 · 라떼 6 · 아이스티·에이드 5 · 티 5로 카페 메뉴판을 갖춥니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cat-block">
+        <h3 class="cat-title">단품 캡슐 20종, 네 갈래의 메뉴판.</h3>
+        <p class="cat-lead">두 알을 겹쳐 내는 시그니처 믹스 12종까지 더하면, 코르도 한 대의 메뉴는 총 32가지입니다.</p>
+        <table class="d-table cat-table">
+          <thead>
+            <tr><th scope="col">분류</th><th scope="col">단품 캡슐 구성</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">커피 <span class="cat-n">4</span></th><td>로메르 아메리카노 · 문라이트 디카페인 · 스타벅스 하우스 블렌드 · 스타벅스 베란다 블렌드</td></tr>
+            <tr><th scope="row">라떼 <span class="cat-n">6</span></th><td>카페라떼 · 바닐라라떼 · 카라멜 마키아또 · 초코라떼 · 바나나라떼 · 말차라떼</td></tr>
+            <tr><th scope="row">아이스티·에이드 <span class="cat-n">5</span></th><td>복숭아 아이스티 · 레몬에이드 · 망고에이드 · 오미자에이드 · 청포도에이드</td></tr>
+            <tr><th scope="row">티 <span class="cat-n">5</span></th><td>밀크티 · 페퍼민트티 · 캐모마일티 · 히비스커스티 · 콤부차 리치</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-actions">
+        <button class="d-btn d-btn-dark" type="button" data-switch-dialog="dlg-drinks">32가지 음료 자세히 보기 <span class="arr" aria-hidden="true">→</span></button>
+        <a class="d-btn d-btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSdhQJ9-2guhjVakOfK_pIAfIMGsLm8C_cYq9hQJBvj8Fx1UPA/viewform" target="_blank" rel="noopener">무료 시음 신청</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <!-- ③ 음료 컬렉션 — 공식 구성 단품 20종 + 교차믹스 12종 = 32가지 · 믹스는 칩 선택 시 표시 -->
 <dialog class="dlg dlg--wide" id="dlg-drinks" aria-labelledby="drinksTitle">
   <button class="icon-close dlg-close" type="button" data-close-dialog aria-label="닫기"><span></span><span></span></button>
@@ -504,19 +561,19 @@
                 <span class="drink-body"><span class="drink-cat">커피</span><span class="drink-name">로메르 아메리카노</span><span class="drink-desc">진하고 깔끔한 에스프레소의 기본</span></span>
               </button>
 
-              <button class="drink-card" type="button" data-cat="coffee" data-name="문라이트 디카페인" data-cat-label="커피" data-desc="카페인 부담 없이 부드러운 한 잔" data-img="assets/img/drinks/d02.webp" data-decaf="1">
-                <span class="drink-thumb"><img src="assets/img/drinks/d02.webp" alt="문라이트 디카페인" width="640" height="640" loading="lazy"><span class="drink-tag"><em>DECAF</em> 디카페인</span></span>
+              <button class="drink-card" type="button" data-cat="coffee" data-name="문라이트 디카페인" data-cat-label="커피" data-desc="카페인 부담 없이 부드러운 한 잔" data-img="assets/img/drinks/d02.webp">
+                <span class="drink-thumb"><img src="assets/img/drinks/d02.webp" alt="DECAF 디카페인 컵에 담긴 문라이트 디카페인 아메리카노" width="800" height="800" loading="lazy"></span>
                 <span class="drink-body"><span class="drink-cat">커피</span><span class="drink-name">문라이트 디카페인</span><span class="drink-desc">카페인 부담 없이 부드러운 한 잔</span></span>
               </button>
 
-              <!-- 스타벅스 블렌드 2종 — 커피 카테고리. 카드 위 공식 원형 마크(하우스=브라운 · 베란다=옐로) -->
-              <button class="drink-card drink-card--sb" type="button" data-cat="coffee" data-name="스타벅스 하우스 블렌드" data-cat-label="커피" data-desc="깊고 묵직한 풍미의 스타벅스 하우스 블렌드 캡슐" data-img="assets/img/drinks/d18.webp" data-mark="assets/img/drinks/mark_sb_house.webp">
-                <span class="drink-thumb"><img src="assets/img/drinks/d18.webp" alt="스타벅스 하우스 블렌드" width="640" height="640" loading="lazy"><span class="drink-mark"><img src="assets/img/drinks/mark_sb_house.webp" alt="스타벅스 하우스 블렌드 마크" width="384" height="384" loading="lazy"></span></span>
+              <!-- 스타벅스 블렌드 2종 — 커피 카테고리. 컵 자체에 공식 원형 로고(하우스=브라운 · 베란다=옐로)가 담긴 실사 사진 -->
+              <button class="drink-card" type="button" data-cat="coffee" data-name="스타벅스 하우스 블렌드" data-cat-label="커피" data-desc="깊고 묵직한 풍미의 스타벅스 하우스 블렌드 캡슐" data-img="assets/img/drinks/d18.webp">
+                <span class="drink-thumb"><img src="assets/img/drinks/d18.webp" alt="STARBUCKS HOUSE BLEND AMERICANO 로고가 새겨진 컵에 담긴 스타벅스 하우스 블렌드 아메리카노" width="800" height="800" loading="lazy"></span>
                 <span class="drink-body"><span class="drink-cat">커피</span><span class="drink-name">스타벅스 하우스 블렌드</span><span class="drink-desc">깊고 묵직한 풍미의 스타벅스 하우스 블렌드 캡슐</span></span>
               </button>
 
-              <button class="drink-card drink-card--sb" type="button" data-cat="coffee" data-name="스타벅스 베란다 블렌드" data-cat-label="커피" data-desc="은은하고 부드러운 풍미의 스타벅스 베란다 블렌드 캡슐" data-img="assets/img/drinks/d19.webp" data-mark="assets/img/drinks/mark_sb_veranda.webp">
-                <span class="drink-thumb"><img src="assets/img/drinks/d19.webp" alt="스타벅스 베란다 블렌드" width="640" height="640" loading="lazy"><span class="drink-mark"><img src="assets/img/drinks/mark_sb_veranda.webp" alt="스타벅스 베란다 블렌드 마크" width="384" height="384" loading="lazy"></span></span>
+              <button class="drink-card" type="button" data-cat="coffee" data-name="스타벅스 베란다 블렌드" data-cat-label="커피" data-desc="은은하고 부드러운 풍미의 스타벅스 베란다 블렌드 캡슐" data-img="assets/img/drinks/d19.webp">
+                <span class="drink-thumb"><img src="assets/img/drinks/d19.webp" alt="STARBUCKS VERANDA BLEND AMERICANO 로고가 새겨진 컵에 담긴 스타벅스 베란다 블렌드 아메리카노" width="800" height="800" loading="lazy"></span>
                 <span class="drink-body"><span class="drink-cat">커피</span><span class="drink-name">스타벅스 베란다 블렌드</span><span class="drink-desc">은은하고 부드러운 풍미의 스타벅스 베란다 블렌드 캡슐</span></span>
               </button>
 
