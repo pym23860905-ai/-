@@ -314,6 +314,42 @@
   })();
 
   /* ------------------------------------------------------------------
+     6-b. 우측 공식 채널 레일(유튜브·네이버 블로그) — 카피·하단 밴드·푸터·상담바와
+     겹치는 순간에만 OPACITY 0으로 잠시 숨김 (PC·모바일 공통)
+  ------------------------------------------------------------------ */
+  (function () {
+    var rail = $('.sns-rail');
+    if (!rail) return;
+    var btns = $$('.sns-rail-btn', rail);
+    var textNodes = $$('.scene .copy h1, .scene .copy h2, .scene .copy p, .scene .copy button, .scene .copy .btn, .closing-cta .closing-kicker, .closing-cta .closing-title, .closing-cta .closing-sub, .closing-cta .closing-btn, .site-footer p, .site-footer a, .site-footer .f-bottom span, .mobile-bar');
+    var tick = false;
+    function inter(a, b) { return a.width > 0 && b.width > 0 && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5; }
+    function update() {
+      tick = false;
+      var blocked = false;
+      for (var k = 0; k < btns.length && !blocked; k++) {
+        var br = btns[k].getBoundingClientRect();
+        if (!br.width) continue;
+        for (var i = 0; i < textNodes.length; i++) {
+          var el = textNodes[i];
+          var cr = el.getBoundingClientRect();
+          if (cr.width < 1 || cr.bottom < -20 || cr.top > window.innerHeight + 20) continue;
+          var box = cr;
+          try { var r = document.createRange(); r.selectNodeContents(el); var tr = r.getBoundingClientRect(); if (tr.width > 0 && tr.height > 0) box = tr; } catch (e) {}
+          if (inter(br, box)) { blocked = true; break; }
+        }
+      }
+      rail.classList.toggle('is-blocked', blocked);
+    }
+    function queue() { if (!tick) { tick = true; window.requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    update();
+  })();
+
+  /* ------------------------------------------------------------------
      7. 탭리스트 키보드 내비게이션 (좌우 화살표 · Home · End)
   ------------------------------------------------------------------ */
   $$('[role="tablist"]').forEach(function (list) {
@@ -402,7 +438,7 @@
   var drinkTabs = $$('#drinkFilters [role="tab"]');
   var drinkCards = $$('#drinkGrid .drink-card');
   var drinkCount = document.getElementById('drinkCount');
-  var catLabel = { coffee: '커피', latte: '라떼', ade: '아이스티·에이드', tea: '티', kombucha: '콤부차', blend: '블렌드', mix: '시그니처 믹스' };
+  var catLabel = { coffee: '커피', latte: '라떼', ade: '아이스티·에이드', tea: '티', mix: '시그니처 믹스' };
 
   function applyDrink(cat) {
     drinkTabs.forEach(function (b) {
@@ -435,6 +471,9 @@
   var drinkMedia = document.getElementById('dlgDrinkMedia');
   var drinkImg = document.getElementById('dlgDrinkImg');
   var drinkCombo = document.getElementById('dlgDrinkCombo');
+  var drinkMark = document.getElementById('dlgDrinkMark');
+  var drinkMarkImg = document.getElementById('dlgDrinkMarkImg');
+  var drinkTag = document.getElementById('dlgDrinkTag');
 
   drinkCards.forEach(function (card) {
     card.addEventListener('click', function () {
@@ -458,6 +497,20 @@
           drinkImg.alt = '';
         }
       }
+      /* 스타벅스 블렌드 마크 · 디카페인 라벨 (상세 사진 위에도 동일 표시) */
+      var markSrc = card.getAttribute('data-mark');
+      if (drinkMark && drinkMarkImg) {
+        if (src && markSrc) {
+          drinkMarkImg.src = markSrc;
+          drinkMarkImg.alt = (card.getAttribute('data-name') || '') + ' 마크';
+          drinkMark.hidden = false;
+        } else {
+          drinkMark.hidden = true;
+          drinkMarkImg.removeAttribute('src');
+          drinkMarkImg.alt = '';
+        }
+      }
+      if (drinkTag) drinkTag.hidden = !(src && card.getAttribute('data-decaf'));
       var comboStr = card.getAttribute('data-combo');
       if (drinkCombo) {
         drinkCombo.innerHTML = '';

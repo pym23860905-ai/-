@@ -75,14 +75,16 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 .util-links a{font-size:13.5px;font-weight:600;letter-spacing:.03em;color:#5c4634;transition:color .2s ease}
 .util-links a:hover{color:var(--ink)}
 .util-sep{width:1px;height:10px;background:var(--line)}
-.header-sep{height:14px;background:rgba(122,86,46,.28)}
 
-/* 상단 우측 SNS 원형 아이콘 2개(유튜브·블로그) — PC 전용 (>960px) */
-.sns-links{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.sns-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(140,102,57,.55);background:transparent;color:var(--bronze-deep);transition:background .22s ease,border-color .22s ease,color .22s ease}
-.sns-btn:hover,.sns-btn:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#FBF7F1;outline:none}
-.sns-btn svg{display:block;margin-left:1px}
-.sns-b{display:block;font-family:var(--font-en);font-weight:800;font-size:15px;line-height:1;letter-spacing:0;transform:translateY(-1px)}
+/* 우측 가장자리 공식 채널 레일 — 유튜브(#FF0000)·네이버 블로그(#03C75A) 라운드 사각 마크 (PC·모바일 공통 고정) */
+.sns-rail{position:fixed;right:24px;top:366px;z-index:45;display:flex;flex-direction:column;gap:10px;transition:opacity .26s ease,visibility .26s ease}
+.sns-rail-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;box-shadow:0 6px 16px rgba(28,18,12,.20),0 1px 2px rgba(28,18,12,.12);transition:transform .2s ease,box-shadow .2s ease}
+.sns-rail-btn svg{display:block}
+.sns-yt{background:#FF0000}
+.sns-blog{background:#03C75A}
+.sns-rail-btn:hover,.sns-rail-btn:focus-visible{transform:translateY(-1px);box-shadow:0 10px 22px rgba(28,18,12,.26)}
+.sns-rail-btn:focus-visible{outline:2px solid rgba(140,102,57,.85);outline-offset:3px}
+.sns-rail.is-blocked{opacity:0;visibility:hidden;pointer-events:none}
 .menu-btn{display:none;width:42px;height:42px;border:1px solid rgba(122,86,46,.4);flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent}
 .menu-btn span{display:block;width:18px;height:1.5px;background:var(--ink)}
 
@@ -213,14 +215,14 @@ html.doc-full .mobile-bar{display:none}
 @media (max-width:960px){
   .gnb{display:none}
   .header-inner{gap:8px}
-  /* 모바일 헤더 우측 — 공식 유튜브·블로그 원형 아이콘 2개(웜 브론즈 1px) + 햄버거 */
-  .header-right{display:flex;margin-left:auto}
-  .util-links{display:none}
-  .header-sep{display:none}
-  .sns-links{display:flex;gap:6px}
-  .sns-btn{width:32px;height:32px}
+  /* 모바일 헤더 — 로고 + 햄버거만 */
+  .header-right{display:none}
   .side-toc,.quick-fab{display:none}
-  .menu-btn{display:flex;margin-left:6px}
+  .menu-btn{display:flex;margin-left:auto}
+  /* 우측 가장자리 공식 채널 레일 — 01 히어로 우측 상단 여백(42785 화살표 위치). 머신·카피·하단 상담바와 겹치면 JS 가드가 잠시 숨김 */
+  .sns-rail{right:10px;top:150px;gap:8px}
+  .sns-rail-btn{width:44px;height:44px;border-radius:12px;box-shadow:0 5px 14px rgba(28,18,12,.20),0 1px 2px rgba(28,18,12,.12)}
+  .sns-rail-btn svg{width:23px;height:23px}
   .site-header,.header-inner{height:72px}
   .logo-text{font-size:20px}
   .wrap{padding:0 24px}
@@ -308,7 +310,7 @@ html.doc-full .mobile-bar{display:none}
 
 /* ==========================================================================
    PC 전용 메가 UX ( min-width:961px )
-   ① 섹션 스냅 ② 왼쪽 하단 세로 목차 ③ 오른쪽 미니 퀵버튼 3 ④ 상단 SNS 2개
+   ① 섹션 스냅 ② 왼쪽 하단 세로 목차 ③ 오른쪽 미니 퀵버튼 4 + TOP ④ 우측 채널 레일(유튜브·블로그)
    모바일(<=960px)에서는 모두 display:none — 기존 세로 8장 화면 100% 유지
    ========================================================================== */
 .side-toc,.quick-fab{display:none}
@@ -376,12 +378,11 @@ html.doc-full .mobile-bar{display:none}
   .qf-sub{font-size:8px}
 }
 
-/* 961~1180px — 상단 SNS 2개가 들어가도 헤더 한 줄이 넘치지 않게 간격·자간만 압축 */
+/* 961~1180px — 헤더 한 줄(로고·GNB·회원메뉴)이 넘치지 않게 간격·자간만 압축 */
 @media (min-width:961px) and (max-width:1180px){
   .header-inner{gap:16px}
   .gnb{gap:0}
   .gnb a{padding:9px 8px;font-size:13.5px;letter-spacing:0}
-  .header-sep{display:none}
   .header-right{gap:10px}
   .util-links{gap:9px}
   .util-links a{font-size:12.5px}
@@ -546,6 +547,10 @@ html.is-locked body{padding-right:var(--sbw,0px)}
   .quick-fab .qf-main{font-size:9px}
   .quick-fab .qf-sub{font-size:7.5px}
   .quick-fab .qf-btn.qf-top{width:46px;height:46px}
+  /* 퀵레일(92+4×46+3×6=294) 아래 — 유튜브·블로그 레일 */
+  .sns-rail{top:310px;gap:8px}
+  .sns-rail-btn{width:42px;height:42px;border-radius:12px}
+  .sns-rail-btn svg{width:22px;height:22px}
 }
 
 /* ---------- 네이티브 <dialog> ---------- */
@@ -648,9 +653,9 @@ dialog.dlg--drink .dlg-scroll{max-height:calc(100vh - 122px)}
 .drink-card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:#FBF8F3;padding:0;overflow:hidden;min-width:0;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
 .drink-card[hidden]{display:none}
 .drink-card:hover,.drink-card:focus-visible{border-color:rgba(122,86,46,.62);box-shadow:0 12px 28px rgba(28,18,12,.08);transform:translateY(-2px);outline:none}
-.drink-thumb{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--paper-2)}
-.drink-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.drink-card:hover .drink-thumb img{transform:scale(1.04)}
+.drink-thumb{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--paper-2)}
+.drink-thumb > img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.drink-card:hover .drink-thumb > img,.drink-card:focus-visible .drink-thumb > img{transform:scale(1.04)}
 .drink-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 15px;flex:1}
 .drink-cat{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--bronze)}
 .drink-name{font-family:var(--font-serif);font-size:17px;font-weight:600;letter-spacing:-.035em;color:var(--ink);line-height:1.35}
@@ -663,14 +668,26 @@ dialog.dlg--drink .dlg-scroll{max-height:calc(100vh - 122px)}
 .mix-combo i{font-style:normal;font-family:var(--font-en);font-size:12px;color:var(--bronze)}
 .drink-note{margin-top:20px;font-size:12.5px;color:#4A3728;font-weight:500;line-height:1.7}
 
-.drink-media{margin-top:18px;border:1px solid var(--line);background:var(--paper-2);aspect-ratio:16/10;overflow:hidden}
+.drink-media{position:relative;margin-top:18px;border:1px solid var(--line);background:var(--paper-2);aspect-ratio:16/10;overflow:hidden}
 .drink-media[hidden]{display:none}
-.drink-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+.drink-media > img{width:100%;height:100%;object-fit:cover;object-position:center}
 .drink-combo{margin-top:18px;padding:18px 20px;border:1px solid var(--line);background:#F5EDE0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .drink-combo[hidden]{display:none}
 .drink-combo span{font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .drink-combo i{font-style:normal;font-family:var(--font-en);font-size:18px;color:var(--bronze)}
 #dlgDrinkDesc{margin-top:14px;font-size:15px;font-weight:500;color:#3B2A1C;line-height:1.7}
+
+/* ---------- ② 커피 4종 — 스타벅스 블렌드 원형 마크(하우스=브라운 · 베란다=옐로) + 디카페인 에디토리얼 라벨 ---------- */
+.drink-mark{position:absolute;top:9px;right:9px;display:block;width:24%;aspect-ratio:1/1;border-radius:50%;box-shadow:0 3px 10px rgba(28,18,12,.22),0 0 0 1px rgba(250,247,242,.92);pointer-events:none}
+.drink-mark[hidden]{display:none}
+.drink-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.drink-tag{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;background:rgba(250,247,242,.95);border:1px solid rgba(122,86,46,.55);border-radius:0;font-family:var(--font-kr);font-weight:700;font-size:10.5px;line-height:1;letter-spacing:.01em;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(28,18,12,.10)}
+.drink-tag em{font-style:normal;font-family:var(--font-en);font-weight:700;font-size:9px;letter-spacing:.16em;color:var(--bronze-deep)}
+.drink-tag[hidden]{display:none}
+/* 상세 모달 사진 위 — 같은 자리에 한 단계 크게 */
+.drink-media-mark{top:14px;right:14px;width:92px;box-shadow:0 6px 18px rgba(28,18,12,.24),0 0 0 1px rgba(250,247,242,.92)}
+.drink-media-tag{left:14px;top:14px;height:30px;padding:0 11px;font-size:12.5px;gap:7px}
+.drink-media-tag em{font-size:10.5px}
 
 /* ---------- 다이얼로그 4 : 상생 프로젝트(플랜 탭 + 비교표) ---------- */
 .plan-tabs{display:flex;border-bottom:1px solid var(--line);margin-top:26px}
@@ -769,6 +786,12 @@ dialog.dlg--drink .dlg-scroll{max-height:calc(100vh - 122px)}
   .drink-body{padding:10px 11px 12px}
   .drink-name{font-size:15.5px}
   .drink-desc{font-size:12px}
+  .drink-mark{top:6px;right:6px}
+  .drink-tag{left:6px;top:6px;height:20px;padding:0 6px;font-size:9.5px;gap:4px}
+  .drink-tag em{font-size:8px}
+  .drink-media-mark{top:10px;right:10px;width:72px}
+  .drink-media-tag{left:10px;top:10px;height:26px;padding:0 9px;font-size:11.5px;gap:5px}
+  .drink-media-tag em{font-size:9.5px}
   .drink-card--mix .drink-body{padding:16px 12px 14px}
   .mix-combo span{font-size:11px}
   .plan-tab{font-size:14px;gap:6px;padding:13px 6px}
