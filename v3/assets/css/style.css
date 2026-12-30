@@ -212,11 +212,15 @@ html.doc-full .mobile-bar{display:none}
 
 @media (max-width:960px){
   .gnb{display:none}
-  .header-right{display:none}
+  .header-inner{gap:8px}
+  /* 모바일 헤더 우측 — 공식 유튜브·블로그 원형 아이콘 2개(웜 브론즈 1px) + 햄버거 */
+  .header-right{display:flex;margin-left:auto}
   .util-links{display:none}
-  .sns-links{display:none}
+  .header-sep{display:none}
+  .sns-links{display:flex;gap:6px}
+  .sns-btn{width:32px;height:32px}
   .side-toc,.quick-fab{display:none}
-  .menu-btn{display:flex;margin-left:auto}
+  .menu-btn{display:flex;margin-left:6px}
   .site-header,.header-inner{height:72px}
   .logo-text{font-size:20px}
   .wrap{padding:0 24px}
@@ -782,4 +786,95 @@ dialog.dlg--drink .dlg-scroll{max-height:calc(100vh - 122px)}
   .diag-result-list dt{flex:0 0 84px}
   .diag-result-actions{flex-direction:column}
   .f-links{gap:6px 14px}
+}
+
+/* ==========================================================================
+   V3.1 — 05 업종 버튼(카페 | 베이커리 | 샵인샵) · 부제 키워드 링크 ·
+   업종별 상세 설명(왜·운영 이득·추천 포인트) · 공식 32 메뉴(믹스 기본 숨김)
+   에스프레소 브라운 #1C120C · 웜 브론즈 #8C6639 · 크림 — 1px 헤어라인·각진 직선
+   ========================================================================== */
+
+/* ---------- 부제 키워드 링크 — 얇은 밑줄 + 은은한 ↗ ---------- */
+.copy .st-kw{
+  display:inline-block;padding:0 0 2px;margin:0;
+  border-bottom:1px solid rgba(140,102,57,.6);
+  font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;text-align:left;white-space:nowrap;
+  transition:color .2s ease,border-color .2s ease;
+}
+.copy .st-kw .kw-arr{display:inline-block;margin-left:.1em;font-family:var(--font-en);font-weight:500;font-size:.66em;line-height:1;color:var(--bronze);transform:translateY(-1px);transition:transform .22s ease,color .22s ease}
+.copy .st-kw:hover,.copy .st-kw:focus-visible{color:var(--bronze-deep);border-bottom-color:var(--bronze-deep)}
+.copy .st-kw:hover .kw-arr,.copy .st-kw:focus-visible .kw-arr{transform:translate(2px,-3px);color:var(--bronze-deep)}
+.copy .st-kw:focus-visible{outline:1px solid var(--bronze);outline-offset:4px}
+.copy .st-kw:active{border-bottom-color:var(--ink)}
+.copy .st-kw.st-tel{padding-bottom:1px}
+
+/* ---------- 05 · 업종 3버튼 (구분선 1px + 밑줄 1px + 작은 ↗) ---------- */
+.st-industry{display:flex;align-items:center;flex-wrap:nowrap;gap:.44em}
+.st-industry .ind-btn{
+  display:inline-flex;align-items:baseline;gap:.16em;
+  padding:.16em 0 .22em;margin:0;
+  border-bottom:1px solid rgba(140,102,57,.6);
+  font:inherit;font-weight:600;letter-spacing:inherit;color:#3B2A1C;line-height:inherit;white-space:nowrap;
+  transition:color .2s ease,border-color .2s ease;
+}
+.st-industry .ind-arr{display:inline-block;font-family:var(--font-en);font-weight:500;font-size:.62em;line-height:1;color:var(--bronze);transform:translateY(-1px);transition:transform .22s ease,color .22s ease}
+.st-industry .ind-btn:hover,.st-industry .ind-btn:focus-visible{color:var(--bronze-deep);border-bottom-color:var(--bronze-deep)}
+.st-industry .ind-btn:hover .ind-arr,.st-industry .ind-btn:focus-visible .ind-arr{transform:translate(2px,-3px);color:var(--bronze-deep)}
+.st-industry .ind-btn:focus-visible{outline:1px solid var(--bronze);outline-offset:4px}
+.st-industry .ind-btn:active{color:var(--ink);border-bottom-color:var(--ink)}
+.st-industry .ind-sep{flex:0 0 auto;width:1px;height:.86em;background:rgba(122,86,46,.4)}
+.st-industry .ind-with{white-space:nowrap}
+
+/* ---------- ① 업종 솔루션 — 업종별 상세 설명 ---------- */
+/* 필터 칩 전환 시 숨김 카드가 solo 그리드 규칙에 덮이지 않도록 */
+.biz-cards[data-mode="solo"] .biz-card[hidden]{display:none}
+.biz-cards[data-mode="solo"] .biz-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.biz-cards[data-mode="solo"] .biz-photo{height:auto;min-height:0;aspect-ratio:4/3;align-self:start;position:sticky;top:0}
+.biz-cards[data-mode="solo"] .biz-body{padding:28px 32px 30px}
+
+.biz-why{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.biz-label{font-family:var(--font-kr);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.14em;color:var(--bronze-deep)}
+.biz-why-text{margin-top:9px;font-family:var(--font-kr);font-size:14px;line-height:1.78;letter-spacing:-.012em;color:#3B2A1C;font-weight:500}
+.biz-block{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.biz-block .biz-points{margin:11px 0 0;padding:0;border-top:0;gap:11px}
+.biz-block .biz-points li::before{top:.68em}
+.biz-points li strong{display:block;font-family:var(--font-kr);font-size:13.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.biz-points li span{display:block;margin-top:2px;font-size:13px;line-height:1.62;letter-spacing:-.008em;color:#4A3728;font-weight:500}
+.biz-tips{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:8px}
+.biz-tips li{font-size:13px;line-height:1.64;color:#4A3728;font-weight:500;letter-spacing:-.005em}
+.biz-tips li strong{display:inline-block;margin-right:7px;padding:0 0 1px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--bronze-deep);border-bottom:1px solid var(--line)}.biz-more{margin-top:18px;display:inline-flex;align-items:center;gap:7px;width:max-content;padding:0 0 3px;font-family:var(--font-kr);font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--bronze-deep);border-bottom:1px solid var(--line);transition:color .2s ease,border-color .2s ease;text-align:left}
+.biz-more .arr{font-family:var(--font-en);font-weight:500;font-size:1.1em;line-height:1;transform:translateY(-1px)}
+.biz-more:hover,.biz-more:focus-visible{color:var(--ink);border-color:var(--bronze);outline:none}
+
+/* 전체 모드 = 요약 카드(훅 + 이득 제목 4줄 + '이유 자세히 보기') / 업종 선택 시 = 상세 설명 전체 */
+.biz-cards[data-mode="all"] .biz-why,
+.biz-cards[data-mode="all"] .biz-tips-block,
+.biz-cards[data-mode="all"] .biz-points span{display:none}
+.biz-cards[data-mode="all"] .biz-points{margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft);gap:7px}
+.biz-cards[data-mode="all"] .biz-points li{font-size:13px;line-height:1.5}
+.biz-cards[data-mode="all"] .biz-points li strong{display:inline;font-weight:500;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.biz-cards[data-mode="solo"] .biz-more{display:none}
+
+/* ---------- ③ 음료 — 사진 없는 단품 3종(콤부차·블렌드) 에디토리얼 타이포 카드 ---------- */
+.drink-card--text{position:relative;background:#F5EDE0;border-color:rgba(122,86,46,.42);justify-content:center;min-height:296px}
+.drink-card--text .drink-body{padding:26px 18px 22px;gap:7px;justify-content:center}
+.drink-card--text .text-mark{position:absolute;top:12px;right:14px;font-family:var(--font-en);font-weight:600;font-size:9px;line-height:1;letter-spacing:.22em;color:var(--bronze)}
+
+@media (max-width:960px){
+  .st-industry{gap:.36em}
+  .st-industry .ind-btn{padding:.24em 0 .28em}
+  /* 터치 영역 확장 — 보이는 밑줄은 그대로, 위아래로 누를 수 있는 범위만 넓힘 */
+  .st-industry .ind-btn{position:relative}
+  .st-industry .ind-btn::after{content:"";position:absolute;left:-.08em;right:-.08em;top:-.62em;bottom:-.5em}
+  .copy .st-kw{position:relative}
+  .copy .st-kw::after{content:"";position:absolute;left:0;right:0;top:-.5em;bottom:-.45em}
+  .biz-cards[data-mode="solo"] .biz-card{grid-template-columns:1fr}
+  .biz-cards[data-mode="solo"] .biz-photo{position:static;aspect-ratio:16/10;align-self:stretch}
+  .biz-cards[data-mode="solo"] .biz-body{padding:20px 22px 24px}
+  .biz-why-text{font-size:13.5px}
+  .biz-points li strong{font-size:13px}
+  .biz-points li span{font-size:12.5px}
+  .biz-tips li{font-size:12.5px}
+  .drink-card--text{min-height:236px}
+  .drink-card--text .drink-body{padding:20px 12px 14px}
 }

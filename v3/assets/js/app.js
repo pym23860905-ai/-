@@ -231,10 +231,28 @@
   });
 
   document.addEventListener('click', function (e) {
-    var openBtn = e.target.closest ? e.target.closest('[data-open-dialog]') : null;
+    if (!e.target.closest) return;
+    /* 05 화보 업종 버튼 — 해당 업종이 활성화된 상태로 업종 솔루션 모달 열기 */
+    var indBtn = e.target.closest('[data-open-industry]');
+    if (indBtn) {
+      e.preventDefault();
+      applyIndustry(indBtn.getAttribute('data-open-industry'));
+      openDialog(document.getElementById('dlg-business'));
+      return;
+    }
+    /* 전체 카드의 '설치 이유 자세히 보기' — 그 업종 상세로 전환(모달 맨 위부터) */
+    var moreBtn = e.target.closest('[data-industry-more]');
+    if (moreBtn) {
+      e.preventDefault();
+      applyIndustry(moreBtn.getAttribute('data-industry-more'));
+      return;
+    }
+    var openBtn = e.target.closest('[data-open-dialog]');
     if (openBtn) {
       e.preventDefault();
-      openDialog(document.getElementById(openBtn.getAttribute('data-open-dialog')));
+      var did = openBtn.getAttribute('data-open-dialog');
+      if (did === 'dlg-business') applyIndustry('all', true); /* 일반 진입은 '전체'부터 */
+      openDialog(document.getElementById(did));
     }
   });
 
@@ -321,7 +339,37 @@
   var bizTabs = $$('#bizTabs [role="tab"]');
   var bizCards = $$('#bizCards .biz-card');
   var bizGrid = $('#bizCards');
-  function applyIndustry(val) {
+  var BIZ_HEAD = {
+    all: {
+      kicker: 'STORE SOLUTION',
+      title: '당신의 공간에<br>새로운 가능성을.',
+      lead: '매장의 특성과 운영 방식에 맞춰 좋은 커피를 제공하세요. 업종을 골라 코르도가 만드는 새로운 커피 경험을 확인해 보세요.'
+    },
+    cafe: {
+      kicker: 'STORE SOLUTION · CAFE',
+      title: '카페에 코르도를<br>설치하는 이유.',
+      lead: '두 잔 동시 추출과 32가지 메뉴. 피크 타임에도 흔들리지 않는 카페의 속도를 만드는 이유를 하나씩 확인해 보세요.'
+    },
+    bakery: {
+      kicker: 'STORE SOLUTION · BAKERY',
+      title: '베이커리에 코르도를<br>설치하는 이유.',
+      lead: '갓 구운 빵 옆에 향기로운 한 잔이 놓이면, 손님이 머무는 시간과 주문의 폭이 달라집니다.'
+    },
+    shop: {
+      kicker: 'STORE SOLUTION · SHOP IN SHOP',
+      title: '샵인샵에 코르도를<br>설치하는 이유.',
+      lead: '기존 매장에 커피·티 한 줄을 더하는 일. 별도 설비 없이 한 대만 더하는 이유를 확인해 보세요.'
+    }
+  };
+  function applyIndustry(val, keepScroll) {
+    if (!val || !BIZ_HEAD[val]) val = 'all';
+    var head = BIZ_HEAD[val];
+    var kEl = document.getElementById('bizKicker');
+    var tEl = document.getElementById('bizTitle');
+    var lEl = document.getElementById('bizLead');
+    if (kEl) kEl.textContent = head.kicker;
+    if (tEl) tEl.innerHTML = head.title;
+    if (lEl) lEl.textContent = head.lead;
     bizTabs.forEach(function (b) {
       var on = b.getAttribute('data-industry') === val;
       b.classList.toggle('is-active', on);
@@ -337,10 +385,16 @@
       void bizGrid.offsetWidth;
       bizGrid.classList.add('is-switching');
     }
+    if (!keepScroll) {
+      var dlg = document.getElementById('dlg-business');
+      var sc = dlg && dlg.querySelector('.dlg-scroll');
+      if (dlg && dlg.open && sc) sc.scrollTop = 0;
+    }
   }
   bizTabs.forEach(function (b) {
     b.addEventListener('click', function () { applyIndustry(b.getAttribute('data-industry')); });
   });
+  applyIndustry('all', true);
 
   /* ------------------------------------------------------------------
      9. 음료 컬렉션 — 카테고리 필터 + 상세 모달
@@ -348,7 +402,7 @@
   var drinkTabs = $$('#drinkFilters [role="tab"]');
   var drinkCards = $$('#drinkGrid .drink-card');
   var drinkCount = document.getElementById('drinkCount');
-  var catLabel = { coffee: '커피', latte: '라떼·밀크', tea: '티', ade: '에이드', mix: '시그니처 믹스' };
+  var catLabel = { coffee: '커피', latte: '라떼', ade: '아이스티·에이드', tea: '티', kombucha: '콤부차', blend: '블렌드', mix: '시그니처 믹스' };
 
   function applyDrink(cat) {
     drinkTabs.forEach(function (b) {
@@ -359,12 +413,15 @@
     });
     var n = 0;
     drinkCards.forEach(function (card) {
-      var show = cat === 'all' || card.getAttribute('data-cat') === cat;
+      var cc = card.getAttribute('data-cat');
+      var show = cat === 'all' ? cc !== 'mix' : cc === cat; /* 기본(전체)은 단품 20종만 — 믹스 12종은 칩 선택 시 */
       card.hidden = !show;
       if (show) n++;
     });
     if (drinkCount) {
-      drinkCount.textContent = cat === 'all' ? n + '가지 메뉴' : catLabel[cat] + ' ' + n + '가지';
+      if (cat === 'all') drinkCount.textContent = '단품 ' + n + '종';
+      else if (cat === 'mix') drinkCount.textContent = '시그니처 믹스 ' + n + '가지';
+      else drinkCount.textContent = catLabel[cat] + ' ' + n + '가지';
     }
     var sc = $('#dlg-drinks .dlg-scroll');
     if (sc && sc.scrollTop > 220) sc.scrollTo({ top: 220, behavior: 'auto' });
