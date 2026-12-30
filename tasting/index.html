@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>무료 방문 시음 신청 | 카이원 KHAIWON</title>
+<meta name="description" content="코르도(CORDO) 상업용 캡슐커피머신 무료 방문 시음 신청. 30초만 남겨 주시면 확인 후 편하신 시간에 전화로 안내드립니다.">
+<link rel="canonical" href="https://khaiwon.co.kr/tasting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="카이원(KHAIWON)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 방문 시음 신청 | 카이원 KHAIWON">
+<meta property="og:description" content="30초만 남겨 주시면 확인 후 편하신 시간에 전화로 다정하게 안내드립니다.">
+<meta property="og:url" content="https://khaiwon.co.kr/tasting/">
+<meta property="og:image" content="https://khaiwon.co.kr/assets/img/og_cordo.jpg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/sub.css">
+<style>
+  .tasting-wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 88px; }
+  .tasting-banner { width: 100%; border: 1px solid #e6ddd2; margin-bottom: 28px; display: block; }
+  .tasting-intro { margin-bottom: 32px; border-bottom: 1px solid #2b211a; padding-bottom: 22px; }
+  .tasting-intro h1 { font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: #241b15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .tasting-intro p { font-size: 16px; line-height: 1.65; color: #54463b; margin: 0; }
+  .tf-group { margin-bottom: 28px; }
+  .tf-label { display: block; font-size: 17px; font-weight: 700; color: #241b15; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .tf-label .req { color: #8c6639; margin-left: 3px; }
+  .tf-hint { display: block; font-size: 14px; color: #6e5f52; margin-bottom: 10px; line-height: 1.45; }
+  .tf-input {
+    width: 100%; box-sizing: border-box;
+    font-size: 17px; line-height: 1.4; color: #241b15;
+    padding: 15px 16px; min-height: 54px;
+    border: 1px solid #c9beb0; border-radius: 0; background: #fff;
+    appearance: none; -webkit-appearance: none;
+  }
+  .tf-input:focus { outline: none; border-color: #2b211a; box-shadow: inset 0 0 0 1px #2b211a; }
+  .tf-radios { display: grid; gap: 10px; }
+  .tf-radio {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; min-height: 52px;
+    border: 1px solid #d5cabd; background: #fff;
+    font-size: 16px; color: #2b211a; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .tf-radio input { width: 20px; height: 20px; accent-color: #5c4328; margin: 0; flex-shrink: 0; }
+  .tf-radio:has(input:checked) { border-color: #5c4328; background: #faf6f0; font-weight: 600; }
+  .tf-submit {
+    width: 100%; min-height: 58px; margin-top: 8px;
+    background: #2b211a; color: #fff; border: 1px solid #2b211a; border-radius: 0;
+    font-size: 18px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .tf-submit:hover { background: #3d2f24; }
+  .tf-submit:disabled { opacity: .6; cursor: default; }
+  .tf-note { margin-top: 14px; font-size: 14px; color: #6e5f52; text-align: center; line-height: 1.5; }
+  .tf-err { display: none; margin-top: 12px; padding: 13px 16px; border: 1px solid #b84a39; background: #fdf3f1; color: #8f2d1f; font-size: 15px; }
+  .tf-done { display: none; border: 1px solid #8c6639; background: #faf6f0; padding: 36px 24px; text-align: center; }
+  .tf-done h2 { font-size: 24px; color: #241b15; margin: 0 0 12px; }
+  .tf-done p { font-size: 16px; line-height: 1.65; color: #4a3d33; margin: 0 0 24px; }
+  .tf-done a { display: inline-block; padding: 14px 28px; border: 1px solid #2b211a; color: #2b211a; font-size: 16px; font-weight: 600; text-decoration: none; }
+  @media (max-width: 640px) {
+    .tasting-wrap { padding: 0 16px 104px; }
+    .tf-label { font-size: 18px; }
+    .tf-input { font-size: 18px; padding: 16px; min-height: 56px; }
+    .tf-radio { font-size: 17px; padding: 15px 16px; min-height: 54px; }
+    .tf-submit { font-size: 18px; min-height: 60px; }
+  }
+</style>
+</head>
+<body class="sub">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label="KHAIWON 홈">
+      <span class="logo-text">KHAIWON<small>카이원 공식몰</small></span>
+    </a>
+
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="/zerom/" data-gnb>ZEROM</a>
+      <a href="/cordo/" data-gnb>CORDO</a>
+      <a href="/capsule/" data-gnb>CAPSULE</a>
+      <a href="/about/" data-gnb>회사소개</a>
+      <a href="/guide/" data-gnb>창업가이드</a>
+      <a href="/cs/" data-gnb>고객센터</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="util-links" aria-label="회원·주문 메뉴">
+        <a href="https://zerom2386.cafe24.com/member/login.html">로그인</a>
+        <span class="util-sep" aria-hidden="true"></span>
+        <a href="https://zerom2386.cafe24.com/order/basket.html">장바구니</a>
+        <span class="util-sep" aria-hidden="true"></span>
+        <a href="https://zerom2386.cafe24.com/myshop/order/list.html">주문조회</a>
+      </div>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="nav-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="sns-rail" aria-label="공식 채널">
+  <a class="sns-rail-btn sns-yt" href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts" target="_blank" rel="noopener" aria-label="유튜브 카이원 채널" title="유튜브 · All About Capsule 카이원">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.1 6.7v10.6L18.5 12z" fill="#fff"/></svg>
+  </a>
+  <a class="sns-rail-btn sns-blog" href="https://blog.naver.com/zerom2023" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그 · All About Capsule 카이원">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5.2" y="3.6" width="4.5" height="16.6" rx="2.25" fill="#fff"/><circle cx="13.2" cy="14.2" r="5.9" fill="#fff"/><circle cx="13.8" cy="14.2" r="2.7" fill="#4A8766"/></svg>
+  </a>
+</nav>
+
+<main class="sub-main">
+  <div class="tasting-wrap">
+    <nav class="sub-path" aria-label="현재 위치"><a href="/">홈</a><span class="sep">/</span><strong>무료 방문 시음 신청</strong></nav>
+
+    <img class="tasting-banner" src="/assets/img/tasting_banner.webp" alt="코르도 무료 방문 시음 신청" width="1200" height="300">
+
+    <div class="tasting-intro">
+      <h1>무료 방문 시음 신청</h1>
+      <p>바쁘신 매장 영업 중에도 부담 없이 ☕<br>딱 30초만 남겨 주시면 확인 후 편하신 시간에 전화로 안내드립니다.<br><small style="color:#6e5f52;">(시음·도입 안내 목적 외에는 절대 사용하지 않습니다.)</small></p>
+    </div>
+
+    <form id="tastingForm" novalidate>
+      <div class="tf-group">
+        <label class="tf-label" for="fBiz">업종 / 매장명<span class="req">*</span></label>
+        <span class="tf-hint">예: 베이커리, 미용실, 스크린골프, 식당, 1인 카페 등</span>
+        <input class="tf-input" id="fBiz" name="entry.1975358674" type="text" required placeholder="매장 업종이나 이름을 적어 주세요">
+      </div>
+
+      <div class="tf-group">
+        <label class="tf-label" for="fRegion">매장 지역 (시·구)<span class="req">*</span></label>
+        <span class="tf-hint">예: 경기 김포시, 서울 강서구, 인천 강화군 등</span>
+        <input class="tf-input" id="fRegion" name="entry.793346063" type="text" required placeholder="시·구까지 적어 주세요">
+      </div>
+
+      <div class="tf-group">
+        <span class="tf-label">하루 예상 커피 잔 수<span class="req">*</span></span>
+        <div class="tf-radios" role="radiogroup" aria-label="하루 예상 커피 잔 수">
+          <label class="tf-radio"><input type="radio" name="entry.181570365" value="10잔 미만" required><span>10잔 미만</span></label>
+          <label class="tf-radio"><input type="radio" name="entry.181570365" value="10~30잔"><span>10~30잔</span></label>
+          <label class="tf-radio"><input type="radio" name="entry.181570365" value="30~50잔"><span>30~50잔</span></label>
+          <label class="tf-radio"><input type="radio" name="entry.181570365" value="50잔 이상"><span>50잔 이상</span></label>
+          <label class="tf-radio"><input type="radio" name="entry.181570365" value="아직 잘 모름"><span>아직 잘 모름</span></label>
+        </div>
+      </div>
+
+      <div class="tf-group">
+        <label class="tf-label" for="fPhone">연락처<span class="req">*</span></label>
+        <span class="tf-hint">예: 010-1234-5678 (숫자만 쳐도 괜찮아요)</span>
+        <input class="tf-input" id="fPhone" name="entry.1341336160" type="tel" inputmode="tel" required placeholder="010-1234-5678">
+      </div>
+
+      <div class="tf-group">
+        <label class="tf-label" for="fDate">방문 희망 일자 <span style="font-weight:400;color:#6e5f52;">(선택)</span></label>
+        <span class="tf-hint">편한 시간대는 전화로 맞춰요</span>
+        <input class="tf-input" id="fDate" type="date">
+      </div>
+
+      <div class="tf-err" id="tfErr" role="alert"></div>
+      <button class="tf-submit" id="tfSubmit" type="submit">무료 방문 시음 신청하기</button>
+      <p class="tf-note">바로 통화가 편하시면 <a href="tel:01052771777" style="color:#2b211a;font-weight:700;text-decoration:underline;">010-5277-1777</a>로 전화 주세요.</p>
+    </form>
+
+    <div class="tf-done" id="tfDone" aria-live="polite">
+      <h2>신청이 접수되었습니다</h2>
+      <p>남겨 주신 내용 확인 후, 편하신 시간에 카이원에서 직접 전화로 안내드리겠습니다. 감사합니다.</p>
+      <a href="/">홈으로 돌아가기</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="f-brand">
+      <p class="f-logo">KHAIWON</p>
+      <p class="f-tag">주식회사 카이원 · 상업용 캡슐커피머신 CORDO</p>
+      <nav class="f-links" aria-label="채널 링크">
+        <a href="/cordo/">37컷 웹 카탈로그</a>
+        <a href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://blog.naver.com/zerom2023" target="_blank" rel="noopener">네이버 블로그</a>
+      </nav>
+    </div>
+    <div class="f-info">
+      <p>대표 박영미 · 사업자등록번호 247-87-02248 · 통신판매업신고 2022-경기김포-0484</p>
+      <p>경기도 김포시 양촌읍 황금로 117 메카존 509호 · 010-5277-1777 · sway1109@nate.com</p>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>© KHAIWON Co., Ltd. All rights reserved.</span>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="navigation" aria-label="빠른 상담">
+  <a class="m-btn m-tel" href="tel:01052771777">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    전화 상담
+  </a>
+  <a class="m-btn m-cta" href="/tasting/">무료 시음 신청</a>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="nav-drawer" id="nav-drawer" aria-label="메뉴" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-logo">KHAIWON<small>카이원 공식몰</small></span>
+    <button class="icon-close" type="button" data-close-drawer aria-label="메뉴 닫기"><span></span><span></span></button>
+  </div>
+  <nav class="drawer-nav" aria-label="섹션 메뉴">
+    <a href="/zerom/"><span class="dn-no">01</span><span class="dn-ko">제롬</span><span class="dn-en">ZEROM</span></a>
+    <a href="/cordo/"><span class="dn-no">02</span><span class="dn-ko">코르도</span><span class="dn-en">CORDO</span></a>
+    <a href="/capsule/"><span class="dn-no">03</span><span class="dn-ko">캡슐</span><span class="dn-en">CAPSULE</span></a>
+    <a href="/about/"><span class="dn-no">04</span><span class="dn-ko">회사소개</span><span class="dn-en">ABOUT</span></a>
+    <a href="/guide/"><span class="dn-no">05</span><span class="dn-ko">창업가이드</span><span class="dn-en">GUIDE</span></a>
+    <a href="/cs/"><span class="dn-no">06</span><span class="dn-ko">고객센터</span><span class="dn-en">CS</span></a>
+    <a href="/#s04"><span class="dn-no">07</span><span class="dn-ko">32가지 음료</span><span class="dn-en">MENU</span></a>
+    <a href="/#s05"><span class="dn-no">08</span><span class="dn-ko">매장 이야기</span><span class="dn-en">STORY</span></a>
+    <a href="/#s07"><span class="dn-no">09</span><span class="dn-ko">상생 프로젝트</span><span class="dn-en">BENEFIT</span></a>
+    <a href="/#s08"><span class="dn-no">10</span><span class="dn-ko">무료 시음</span><span class="dn-en">TASTING</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <div class="util-links" aria-label="회원·주문 메뉴">
+      <a href="https://zerom2386.cafe24.com/member/login.html">로그인</a>
+      <span class="util-sep" aria-hidden="true"></span>
+      <a href="https://zerom2386.cafe24.com/order/basket.html">장바구니</a>
+      <span class="util-sep" aria-hidden="true"></span>
+      <a href="https://zerom2386.cafe24.com/myshop/order/list.html">주문조회</a>
+    </div>
+    <a class="drawer-cta" href="/tasting/">무료 시음 신청 <span class="arr" aria-hidden="true">→</span></a>
+    <a class="drawer-tel" href="tel:01052771777">010-5277-1777 전화 상담</a>
+  </div>
+</aside>
+
+<script src="/assets/js/app.js" defer></script>
+<script>
+(function () {
+  var ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSdhQJ9-2guhjVakOfK_pIAfIMGsLm8C_cYq9hQJBvj8Fx1UPA/formResponse';
+  var form = document.getElementById('tastingForm');
+  var errBox = document.getElementById('tfErr');
+  var btn = document.getElementById('tfSubmit');
+  var done = document.getElementById('tfDone');
+
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.style.display = 'none';
+
+    var biz = document.getElementById('fBiz').value.trim();
+    var region = document.getElementById('fRegion').value.trim();
+    var cups = form.querySelector('input[name="entry.181570365"]:checked');
+    var phone = document.getElementById('fPhone').value.trim();
+    var dateVal = document.getElementById('fDate').value;
+
+    if (!biz) { showErr('업종 / 매장명을 입력해 주세요.'); document.getElementById('fBiz').focus(); return; }
+    if (!region) { showErr('매장 지역 (시·구)을 입력해 주세요.'); document.getElementById('fRegion').focus(); return; }
+    if (!cups) { showErr('하루 예상 커피 잔 수를 선택해 주세요.'); return; }
+    if (phone.replace(/\D/g, '').length < 9) { showErr('연락처를 정확히 입력해 주세요.'); document.getElementById('fPhone').focus(); return; }
+
+    var fd = new FormData();
+    fd.append('entry.1975358674', biz);
+    fd.append('entry.793346063', region);
+    fd.append('entry.181570365', cups.value);
+    fd.append('entry.1341336160', phone);
+    if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+      var parts = dateVal.split('-');
+      fd.append('entry.528999934_year', parts[0]);
+      fd.append('entry.528999934_month', String(Number(parts[1])));
+      fd.append('entry.528999934_day', String(Number(parts[2])));
+    }
+
+    btn.disabled = true;
+    btn.textContent = '접수 중...';
+
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: fd })
+      .then(function () {
+        form.style.display = 'none';
+        done.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = '무료 방문 시음 신청하기';
+        showErr('일시적인 통신 오류가 발생했습니다. 잠시 후 다시 시도하거나 010-5277-1777로 연락 주세요.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
