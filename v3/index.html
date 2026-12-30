@@ -889,6 +889,50 @@
   </div>
 </dialog>
 
+<!-- ============ 공식 채널(네이버 블로그·유튜브) 모바일 앱 연동 — 클릭 시 기기별 분기 ============
+     · 기본 href는 PC·SEO·공유·우클릭용 그대로 유지(blog.naver.com/zerom2023 · youtube.com/channel/...)
+     · Android 일반 브라우저: intent:// 로 앱 직통 호출(미설치/차단 시 S.browser_fallback_url 로 m.* 자동 폴백)
+     · Android 인앱 웹뷰(카카오·당근·피클 등, intent 미지원·window.open 차단): m.* 주소로 location.href 이동
+     · iOS / 기타 모바일: m.blog.naver.com/zerom2023 · m.youtube.com/channel/... 로 이동
+     · PC: 가로채지 않음 — 기존 <a target="_blank"> 새 탭 동작 그대로 ============ -->
+<script>
+(function () {
+  'use strict';
+  var LINKS = [
+    {
+      match: /^https?:\/\/blog\.naver\.com\/zerom2023\/?$/i,
+      intent: 'intent://blog.naver.com/zerom2023#Intent;scheme=https;package=com.nhn.android.blog;S.browser_fallback_url=https%3A%2F%2Fm.blog.naver.com%2Fzerom2023;end',
+      mobile: 'https://m.blog.naver.com/zerom2023'
+    },
+    {
+      match: /^https?:\/\/www\.youtube\.com\/channel\/UCwCC_gCP_E3mMhaMmYsiRcg\/?$/i,
+      intent: 'intent://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com%2Fchannel%2FUCwCC_gCP_E3mMhaMmYsiRcg;end',
+      mobile: 'https://m.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg'
+    }
+  ];
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isAndroid || isIOS || /Mobile|IEMobile|Opera Mini/i.test(ua);
+  /* 인앱 웹뷰: Android WebView(UA 에 '; wv' 포함) 또는 카카오·당근·네이버 인앱 등 → intent 대신 m.* 직접 이동 */
+  var isWebView = isAndroid && (/;\s*wv\)/i.test(ua) || /KAKAOTALK|Daangn|karrot|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua));
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    for (var i = 0; i < LINKS.length; i++) {
+      if (!LINKS[i].match.test(href)) continue;
+      if (!isMobile) return; /* PC: 기존 새 탭(_blank) 동작 유지 */
+      e.preventDefault();
+      var target = (isAndroid && !isWebView) ? LINKS[i].intent : LINKS[i].mobile;
+      try { window.location.href = target; } catch (err) { window.location.href = LINKS[i].mobile; }
+      return;
+    }
+  }, false);
+})();
+</script>
 <script src="assets/js/app.js" defer></script>
 </body>
 </html>
