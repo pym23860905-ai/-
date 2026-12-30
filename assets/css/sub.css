@@ -1,0 +1,150 @@
+/* ==========================================================================
+   KHAIWON — 서브페이지(제롬 · 캡슐 · 회사소개 · 창업가이드 · 고객센터 · 코르도 상세)
+   기존 카페24 쇼핑몰(zerom2386.cafe24.com)의 본문 이미지·틀·내용을 그대로 살리고
+   상단 헤더·드로어·푸터만 khaiwon.co.kr 공통 디자인을 쓴다.
+   ========================================================================== */
+
+body.sub{background:#fff}
+
+/* ---------- 본문 컨테이너 (카페24 1230px 중앙 정렬) ---------- */
+.sub-main{padding-bottom:96px}
+.sub-wrap{width:100%;max-width:1230px;margin:0 auto;padding:0}
+@media (max-width:1320px){.sub-wrap{padding:0 24px}}
+
+/* ---------- 현재 위치 (breadcrumb · 우측 정렬) ---------- */
+.sub-path{padding-top:22px;font-size:13px;line-height:30px;letter-spacing:.01em;color:#8a8a8a;text-align:right}
+.sub-path a{color:inherit}
+.sub-path a:hover{color:var(--ink)}
+.sub-path .sep{margin:0 6px;color:#c2b9ad}
+.sub-path strong{color:#555;font-weight:600}
+
+/* ---------- 페이지 제목 (중앙 · 30px 볼드) ---------- */
+.sub-title{margin-top:22px;text-align:center}
+.sub-title h1{font-family:var(--font-kr);font-weight:700;font-size:30px;line-height:1.4;letter-spacing:-.01em;color:#1a1a1a}
+
+/* ---------- 상품 목록 툴바 (총 N개 · 정렬) ---------- */
+.sub-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:48px;padding-bottom:18px;border-bottom:1px solid #e5e5e5}
+.sub-count{font-size:13px;line-height:38px;color:#7d7d7d}
+.sub-count strong{margin:0 1px;color:#1a1a1a;font-weight:700}
+.sub-sort{height:40px;min-width:118px;padding:0 34px 0 14px;border:1px solid #ddd;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 13px center;font-family:var(--font-kr);font-size:13px;color:#333;letter-spacing:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.sub-sort:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+/* ---------- 상품 그리드 (카페24 grid4 · PC 4열 / MO 2열) ---------- */
+.prd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;row-gap:60px;margin:40px -10px 0;padding:0;list-style:none}
+.prd{min-width:0}
+.prd a{display:block}
+.prd-thumb{background:#f4f1ec}
+.prd-thumb img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.prd-name{display:block;margin-top:18px;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.005em;color:#555}
+.prd-spec{margin-top:8px;font-size:14px;font-weight:400;line-height:1.5;color:#555}
+.prd-sold{margin-top:10px}
+.prd-sold img{display:block;width:30px;height:16px}
+.prd a:hover .prd-name,.prd a:focus-visible .prd-name{text-decoration:underline;text-underline-offset:3px}
+.prd a:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+
+/* ---------- 회사소개 ---------- */
+.about-h3{margin-top:46px;padding-bottom:16px;border-bottom:1px solid #1a1a1a;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#111}
+.about-img{margin-top:30px}
+.about-img img{display:block;width:100%;height:auto}
+.about-table{width:100%;margin-top:36px;border-collapse:collapse;table-layout:fixed;font-size:13.5px;line-height:1.75;color:#333}
+.about-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.about-table th{width:180px;padding:14px 18px;border:1px solid #e5e5e5;background:#f6f6f6;text-align:left;font-weight:600;color:#222;vertical-align:middle}
+.about-table td{padding:14px 18px;border:1px solid #e5e5e5;color:#333;word-break:keep-all}
+.about-table a{color:inherit}
+.about-table a:hover{text-decoration:underline}
+
+/* ---------- 게시글(창업가이드 · 고객센터) ---------- */
+.board-head{margin-top:34px;padding:30px 0;border-bottom:1px solid #eaeaea}
+.board-head h2{font-size:18px;font-weight:500;line-height:1.4;color:#111;letter-spacing:-.01em}
+.board-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:14px;font-size:13px;color:#7d7d7d}
+.board-meta .b-name{font-weight:600;color:#333}
+.board-attach{padding:18px 20px;border-bottom:1px solid #f1f1f1;text-align:right;font-size:13px;color:#7d7d7d}
+.board-attach strong{margin-right:6px;font-weight:600;color:#555}
+.board-detail{padding:30px 0 0;text-align:center}
+.board-detail img{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}
+.board-actions{display:flex;justify-content:flex-end;margin-top:34px}
+.board-actions a{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:15px 24px;border:1px solid #d6d6d6;background:#fff;font-size:14px;line-height:1.2;color:#333;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.board-actions a:hover{background:#f6f1e9;border-color:#b9a58c;color:var(--ink)}
+
+.board-comments{margin-top:44px;padding-top:22px;border-top:1px solid #1a1a1a}
+.board-comment + .board-comment{margin-top:18px;padding-top:18px;border-top:1px solid #f1f1f1}
+.bc-top{display:flex;align-items:baseline;gap:14px}
+.bc-name{font-size:13px;font-weight:700;color:#222}
+.bc-date{font-size:12.5px;color:#8b8b8b}
+.bc-text{margin-top:8px;font-size:13.5px;line-height:1.7;color:#333}
+.board-comments .bc-note{margin-top:22px;padding-top:20px;border-top:1px solid #f1f1f1;font-size:13px;color:#7d7d7d}
+
+.board-nav{margin-top:34px;border-top:1px solid #eaeaea;border-bottom:1px solid #eaeaea}
+.board-nav a{display:flex;align-items:center;gap:14px;padding:17px 6px;font-size:13.5px;color:#333}
+.board-nav a + a{border-top:1px solid #f1f1f1}
+.board-nav .bn-label{display:inline-flex;align-items:center;gap:5px;min-width:52px;font-weight:600;color:#555}
+.board-nav .bn-title{color:#333}
+.board-nav a:hover .bn-title{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 제롬 상품 상세 (/zerom/gray/ · /zerom/gold/) ---------- */
+.pd-top{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+.pd-img img{display:block;width:100%;height:auto;background:#f4f1ec}
+.pd-info{padding-top:6px}
+.pd-spec{margin:0}
+.pd-spec > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid #ececec}
+.pd-spec > div:first-child{border-top:1px solid #1a1a1a}
+.pd-spec dt{font-size:14px;font-weight:500;color:#666;line-height:1.6}
+.pd-spec dd{margin:0;font-size:15px;font-weight:600;color:#222;line-height:1.6;word-break:keep-all}
+.pd-note{margin-top:20px;font-size:13.5px;line-height:1.75;color:#7d7d7d}
+.pd-btns{display:flex;flex-direction:column;gap:10px;margin-top:22px;max-width:430px}
+.pd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;font-family:var(--font-kr);font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.pd-btn .arr{font-family:var(--font-en);font-weight:500;font-size:1.1em;line-height:1;transform:translateY(-1px)}
+.pd-btn-dark{background:var(--ink);color:#FBF7F1;border:1.5px solid var(--ink)}
+.pd-btn-dark:hover,.pd-btn-dark:focus-visible{background:#382419;border-color:#382419;outline:none}
+.pd-btn-line{border:1.5px solid var(--bronze);color:var(--ink)}
+.pd-btn-line:hover,.pd-btn-line:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#FBF7F1;outline:none}
+.pd-back{margin-top:20px;font-size:13.5px}
+.pd-back a{color:#6c5a48;text-decoration:underline;text-underline-offset:3px}
+.ze-detail{margin-top:60px;padding-top:40px;border-top:1px solid #eaeaea;overflow:hidden}
+.ze-detail .edibot-product-detail{font-size:13px;line-height:1.6}
+.ze-detail iframe{display:block;width:100%;height:100%;border:0}
+
+/* ---------- 반응형 (모바일 390 기준) ---------- */
+/* 서브페이지는 본문이 폭을 꽉 쓰므로, 우측 공식 채널 레일은 넓은 PC(1360px 이상)에서만 보이게 */
+@media (max-width:1360px){.sns-rail{display:none}}
+@media (max-width:960px){
+  .sub-main{padding-bottom:64px}
+  .sub-wrap{padding:0 20px}
+  .sub-path{padding-top:14px;font-size:12px;line-height:24px}
+  .sub-title{margin-top:14px}
+  .sub-title h1{font-size:22px}
+  .sub-bar{margin-top:28px;padding-bottom:12px}
+  .sub-count{line-height:30px}
+  .sub-sort{height:36px;min-width:104px;padding:0 30px 0 10px;font-size:12.5px;background-position:right 10px center}
+  .prd-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:30px;margin:24px 0 0}
+  .prd-name{margin-top:11px;font-size:13.5px;line-height:1.4}
+  .prd-spec{margin-top:5px;font-size:12.5px;line-height:1.45}
+  .prd-sold{margin-top:7px}
+  .prd-sold img{width:26px;height:14px}
+  .about-h3{margin-top:28px;padding-bottom:11px;font-size:14.5px}
+  .about-img{margin-top:18px}
+  .about-table{margin-top:22px;font-size:12.5px}
+  .about-table th{width:104px;padding:10px 10px}
+  .about-table td{padding:10px 12px}
+  .board-head{margin-top:20px;padding:20px 0}
+  .board-head h2{font-size:16px}
+  .board-meta{margin-top:10px;font-size:12px}
+  .board-attach{padding:14px 4px;font-size:12px}
+  .board-detail{padding-top:18px}
+  .board-actions{margin-top:22px}
+  .board-actions a{min-width:104px;padding:13px 20px;font-size:13px}
+  .board-comments{margin-top:30px;padding-top:18px}
+  .board-nav{margin-top:24px}
+  .board-nav a{padding:14px 4px;font-size:13px}
+  .pd-top{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px}
+  .pd-img{max-width:360px;margin:0 auto}
+  .pd-info{padding-top:0}
+  .pd-spec > div{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:11px 0}
+  .pd-spec dt{font-size:12.5px}
+  .pd-spec dd{font-size:13.5px}
+  .pd-note{margin-top:14px;font-size:12.5px}
+  .pd-btns{max-width:none;margin-top:16px;gap:8px}
+  .pd-btn{height:48px;font-size:14px}
+  .pd-back{margin-top:14px;font-size:12.5px}
+  .ze-detail{margin-top:34px;padding-top:22px}
+}
