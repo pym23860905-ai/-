@@ -29,6 +29,17 @@ body.sub{background:#fff}
 .sub-sort{height:40px;min-width:118px;padding:0 34px 0 14px;border:1px solid #ddd;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 13px center;font-family:var(--font-kr);font-size:13px;color:#333;letter-spacing:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .sub-sort:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
 
+/* ---------- 캡슐몰 하위 카테고리 필터 탭 (원본 카페24 하위분류: 제롬캡슐 · 코르도캡슐) ---------- */
+.caps-tabs{display:flex;justify-content:center;flex-wrap:wrap;margin-top:30px;border-bottom:1px solid #e5e5e5}
+.caps-tab{position:relative;margin:0 0 -1px;padding:15px 38px 14px;border:0;border-bottom:1.5px solid transparent;background:none;font-family:var(--font-kr);font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:#666;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.caps-tab + .caps-tab::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-5px;background:#e0dbd3}
+.caps-tab:hover{color:var(--ink)}
+.caps-tab.is-active{color:var(--ink);font-weight:700;border-bottom-color:var(--bronze)}
+.caps-tab:focus-visible{outline:2px solid var(--bronze);outline-offset:-4px}
+.caps-tab .caps-n{display:inline-block;margin-left:5px;font-family:var(--font-en);font-size:.82em;font-weight:500;letter-spacing:.02em;color:var(--bronze)}
+.caps-tab.is-active .caps-n{color:var(--bronze-deep);font-weight:700}
+.caps-tabs + .sub-bar{margin-top:24px}
+
 /* ---------- 상품 그리드 (카페24 grid4 · PC 4열 / MO 2열) ---------- */
 .prd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;row-gap:60px;margin:40px -10px 0;padding:0;list-style:none}
 .prd{min-width:0}
@@ -116,6 +127,10 @@ body.sub{background:#fff}
   .sub-bar{margin-top:28px;padding-bottom:12px}
   .sub-count{line-height:30px}
   .sub-sort{height:36px;min-width:104px;padding:0 30px 0 10px;font-size:12.5px;background-position:right 10px center}
+  .caps-tabs{margin-top:20px}
+  .caps-tab{padding:12px 22px 11px;font-size:14px}
+  .caps-tab + .caps-tab::before{height:11px;margin-top:-5px}
+  .caps-tabs + .sub-bar{margin-top:16px}
   .prd-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:30px;margin:24px 0 0}
   .prd-name{margin-top:11px;font-size:13.5px;line-height:1.4}
   .prd-spec{margin-top:5px;font-size:12.5px;line-height:1.45}
