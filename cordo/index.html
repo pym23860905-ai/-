@@ -34,26 +34,133 @@ body{background:linear-gradient(180deg,#F8F5F0 0%,#F4F1EC 40%,#EFEAE3 100%);back
 .progress{top:92px}
 .cordo-main{margin:0}
 .fab{z-index:90}
+/* SEO/GEO/AEO 텍스트 요약 및 펼쳐보기 FAQ (에스프레소 브라운 + 웜 브론즈 · 각진 헤어라인) */
+.cordo-seo{max-width:1000px;margin:0 auto;padding:64px 28px 72px;background:#FAF7F2;border-top:1px solid #DFD5C8;color:#3A2A20;box-sizing:border-box}
+.cordo-seo__eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8C6639;font-weight:600}
+.cordo-seo__title{margin:0 0 18px;font-family:'Noto Serif KR',Georgia,serif;font-size:26px;font-weight:600;line-height:1.35;color:#2E2119}
+.cordo-seo__lead{margin:0 0 28px;font-size:15px;line-height:1.85;color:#4B392E;word-break:keep-all}
+.cordo-seo__grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #D9CEBF;border-bottom:1px solid #D9CEBF;margin:0 0 44px}
+.cordo-seo__stat{padding:18px 14px;border-right:1px solid #E6DDD1}
+.cordo-seo__stat:last-child{border-right:0}
+.cordo-seo__stat dt{margin:0 0 6px;font-size:12px;color:#7B6759;letter-spacing:.04em}
+.cordo-seo__stat dd{margin:0;font-size:16px;font-weight:600;color:#2E2119;word-break:keep-all}
+.cordo-faq__title{margin:0 0 14px;font-family:'Noto Serif KR',Georgia,serif;font-size:21px;font-weight:600;color:#2E2119}
+.cordo-faq{border-top:1px solid #CFC3B4}
+.cordo-faq details{border-bottom:1px solid #DFD5C8}
+.cordo-faq summary{list-style:none;cursor:pointer;padding:18px 4px;font-size:16px;font-weight:600;color:#2E2119;display:flex;justify-content:space-between;align-items:center;gap:16px;word-break:keep-all}
+.cordo-faq summary::-webkit-details-marker{display:none}
+.cordo-faq summary::after{content:'+';font-size:20px;font-weight:400;color:#8C6639;flex-shrink:0;transition:transform .2s ease}
+.cordo-faq details[open] summary::after{content:'−'}
+.cordo-faq__a{margin:0;padding:0 4px 20px;font-size:15px;line-height:1.85;color:#4B392E;word-break:keep-all}
+.cordo-seo__cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.cordo-seo__btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid #3A2A20;color:#FAF7F2;background:#3A2A20}
+.cordo-seo__btn--line{background:transparent;color:#3A2A20;border-color:#8C6639}
 @media (max-width:960px){
   .progress{top:72px}
   body{padding-bottom:0}
+  .cordo-seo{padding:44px 20px 56px}
+  .cordo-seo__title{font-size:22px}
+  .cordo-seo__grid{grid-template-columns:repeat(2,1fr)}
+  .cordo-seo__stat{border-right:0;border-bottom:1px solid #E6DDD1}
+  .cordo-seo__stat:nth-child(odd){border-right:1px solid #E6DDD1}
+  .cordo-seo__stat:nth-last-child(-n+2){border-bottom:0}
+  .cordo-faq summary{font-size:15px}
+  .cordo-seo__cta{flex-direction:column}
+  .cordo-seo__btn{width:100%}
 }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "CORDO 코르도 상업용 캡슐커피머신",
-  "brand": {"@type": "Brand", "name": "KHAIWON 카이원"},
-  "category": "상업용 캡슐커피머신",
-  "description": "30초에 두 잔, 시간당 최대 120잔 추출. 18가지 플레이버와 20여 종 전용 캡슐, HACCP·특허 위생 설계를 갖춘 상업용 캡슐커피머신.",
-  "image": ["https://khaiwon.co.kr/cordo/assets/img/og_cordo.jpg"],
-  "manufacturer": {
-    "@type": "Organization",
-    "name": "카이원 KHAIWON",
-    "telephone": "+82-10-5277-1777",
-    "sameAs": ["https://blog.naver.com/zerom2023"]
-  }
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "CORDO 코르도 상업용 캡슐커피머신",
+      "brand": {"@type": "Brand", "name": "CORDO"},
+      "category": "상업용 캡슐커피머신",
+      "countryOfOrigin": "KR",
+      "description": "카페·베이커리·샵인샵·배달 전문점·1인 매장을 위한 상업용 대용량 캡슐커피머신 코르도(CORDO). 30초 2잔 동시 추출, 시간당 최대 120잔, 부재료 없는 16온즈 규격, 단품 20종·총 32가지 메뉴, HACCP·특허 위생 설계, 국내 생산.",
+      "image": ["https://khaiwon.co.kr/cordo/assets/img/og_cordo.jpg"],
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "주식회사 카이원",
+        "url": "https://khaiwon.co.kr/",
+        "telephone": "+82-10-5277-1777",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "KR",
+          "addressRegion": "경기도",
+          "addressLocality": "김포시",
+          "streetAddress": "양촌읍 황금로 117 메카존 509호"
+        },
+        "sameAs": [
+          "https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts",
+          "https://blog.naver.com/zerom2023"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "코르도(CORDO)는 어떤 매장에 적합한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전문 카페와 베이커리·디저트 매장은 물론, 샵인샵·배달 전문점·1인 소형 매장·숙박업 라운지·회의실·케이터링 공간 등 원두 그라인더와 별도 바리스타 인력 부담을 줄이고 싶은 상업 공간에 적합합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "추출 속도와 시간당 최대 잔 수는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "양쪽 헤드 듀얼 추출 구조로 30초에 두 잔을 동시에 추출할 수 있으며, 시간당 최대 120잔까지 안정적으로 대응할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "코르도로 어떤 음료 메뉴를 만들 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "단품 캡슐 20종(커피 4 · 라떼 6 · 아이스티·에이드 5 · 티 5)과 교차 믹스 12종을 합쳐 총 32가지 메뉴를 16온즈 규격으로 부재료 없이 추출할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상업용 캡슐커피머신 렌탈 및 도입 조건은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월 800캡슐(하루 약 27잔) 기준의 렌탈 지원 조건으로 운영할 수 있으며, 매장 규모와 예상 사용량에 맞춘 도입 조건은 전화 상담(010-5277-1777) 또는 무료 방문 시음에서 안내해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "매장 한 켠에 설치할 때 공간이 많이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별도의 원두 그라인더나 우유 스팀 장비 없이 본체만으로 음료 메뉴를 운영할 수 있어, 카운터 한 켠의 좁은 공간에도 깔끔하게 배치할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세척과 위생 관리, A/S는 어떻게 진행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HACCP·특허 위생 설계와 국내 생산 품질 기준을 적용했으며, 버튼 조작으로 간편하게 물세척할 수 있습니다. 설치와 A/S는 제조사인 주식회사 카이원이 직접 맡습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 전에 직접 마셔 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 경기도 김포시 양촌읍 황금로 117 메카존 509호 카이원 쇼룸에서 무료 방문 시음을 예약하실 수 있으며, 홈페이지의 무료 시음 신청 페이지나 전화(010-5277-1777)로 편하게 신청하시면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -170,6 +277,75 @@ body{background:linear-gradient(180deg,#F8F5F0 0%,#F4F1EC 40%,#EFEAE3 100%);back
     <!-- 37 · 상세페이지2 12 · 카이원_상세페이지2_12.jpg -->
     <img id="cut37" class="cut" src="assets/img/cord_2_12.webp" alt="상품정보와 보증·배송안내 — 제품 사양 및 배송 안내" width="1000" height="2044" loading="lazy" decoding="async" data-cut="37" data-part="2" data-num="12">
 </main>
+
+<!-- ============ SEO/GEO/AEO 제품 요약 & 펼쳐보기 FAQ ============ -->
+<section class="cordo-seo" id="faq" aria-labelledby="cordo-seo-title">
+  <p class="cordo-seo__eyebrow">CORDO · PRODUCT SUMMARY &amp; FAQ</p>
+  <h2 class="cordo-seo__title" id="cordo-seo-title">코르도(CORDO) 상업용 캡슐커피머신 핵심 안내</h2>
+  <p class="cordo-seo__lead">
+    <strong>코르도(CORDO)</strong>는 주식회사 카이원이 국내에서 직접 제조·공급하는 <strong>상업용 대용량 캡슐커피머신</strong>입니다.
+    카페·베이커리·디저트 매장은 물론 <strong>샵인샵, 배달 전문점, 1인 소형 매장, 숙박·회의 공간</strong> 한 켠에 머신만 놓아도
+    30초에 두 잔, 시간당 최대 120잔까지 안정적으로 추출할 수 있습니다.
+    부재료 없이 16온즈 규격으로 추출하는 <strong>단품 캡슐 20종(커피 4 · 라떼 6 · 아이스티·에이드 5 · 티 5)</strong>과
+    교차 믹스 12종을 합쳐 총 32가지 메뉴를 운영하며, <strong>월 800캡슐 기준 렌탈 지원</strong>과 본사 직접 설치·직통 A/S, <strong>무료 방문 시음</strong>을 제공합니다.
+  </p>
+
+  <dl class="cordo-seo__grid">
+    <div class="cordo-seo__stat">
+      <dt>추출 속도</dt>
+      <dd>30초 2잔 (시간당 120잔)</dd>
+    </div>
+    <div class="cordo-seo__stat">
+      <dt>음료 구성</dt>
+      <dd>단품 20종 · 총 32가지</dd>
+    </div>
+    <div class="cordo-seo__stat">
+      <dt>추출 규격</dt>
+      <dd>16온즈 · 부재료 0</dd>
+    </div>
+    <div class="cordo-seo__stat">
+      <dt>제조 · 관리</dt>
+      <dd>국내 생산 · 본사 직통 A/S</dd>
+    </div>
+  </dl>
+
+  <h3 class="cordo-faq__title">자주 묻는 질문</h3>
+  <div class="cordo-faq">
+    <details>
+      <summary>코르도(CORDO)는 어떤 매장에 적합한가요?</summary>
+      <p class="cordo-faq__a">전문 카페와 베이커리·디저트 매장은 물론, 샵인샵·배달 전문점·1인 소형 매장·숙박업 라운지·회의실·케이터링 공간 등 원두 그라인더와 별도 바리스타 인력 부담을 줄이고 싶은 상업 공간에 적합합니다.</p>
+    </details>
+    <details>
+      <summary>추출 속도와 시간당 최대 잔 수는 얼마인가요?</summary>
+      <p class="cordo-faq__a">양쪽 헤드 듀얼 추출 구조로 30초에 두 잔을 동시에 추출할 수 있으며, 시간당 최대 120잔까지 안정적으로 대응할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>코르도로 어떤 음료 메뉴를 만들 수 있나요?</summary>
+      <p class="cordo-faq__a">단품 캡슐 20종(커피 4 · 라떼 6 · 아이스티·에이드 5 · 티 5)과 교차 믹스 12종을 합쳐 총 32가지 메뉴를 16온즈 규격으로 부재료 없이 추출할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>상업용 캡슐커피머신 렌탈 및 도입 조건은 어떻게 되나요?</summary>
+      <p class="cordo-faq__a">월 800캡슐(하루 약 27잔) 기준의 렌탈 지원 조건으로 운영할 수 있으며, 매장 규모와 예상 사용량에 맞춘 도입 조건은 전화 상담(010-5277-1777) 또는 무료 방문 시음에서 안내해 드립니다.</p>
+    </details>
+    <details>
+      <summary>매장 한 켠에 설치할 때 공간이 많이 필요한가요?</summary>
+      <p class="cordo-faq__a">별도의 원두 그라인더나 우유 스팀 장비 없이 본체만으로 음료 메뉴를 운영할 수 있어, 카운터 한 켠의 좁은 공간에도 깔끔하게 배치할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>세척과 위생 관리, A/S는 어떻게 진행되나요?</summary>
+      <p class="cordo-faq__a">HACCP·특허 위생 설계와 국내 생산 품질 기준을 적용했으며, 버튼 조작으로 간편하게 물세척할 수 있습니다. 설치와 A/S는 제조사인 주식회사 카이원이 직접 맡습니다.</p>
+    </details>
+    <details>
+      <summary>도입 전에 직접 마셔 볼 수 있나요?</summary>
+      <p class="cordo-faq__a">네. 경기도 김포시 양촌읍 황금로 117 메카존 509호 카이원 쇼룸에서 무료 방문 시음을 예약하실 수 있으며, 아래 무료 시음 신청 페이지나 전화(010-5277-1777)로 편하게 신청하시면 됩니다.</p>
+    </details>
+  </div>
+
+  <div class="cordo-seo__cta">
+    <a class="cordo-seo__btn" href="/tasting/">무료 방문 시음 신청</a>
+    <a class="cordo-seo__btn cordo-seo__btn--line" href="tel:01052771777">상담 전화 010-5277-1777</a>
+  </div>
+</section>
 
 <!-- ============ FOOTER (khaiwon.co.kr 공통) ============ -->
 <footer class="site-footer">
