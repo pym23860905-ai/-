@@ -163,3 +163,58 @@ body.sub{background:#fff}
   .pd-back{margin-top:14px;font-size:12.5px}
   .ze-detail{margin-top:34px;padding-top:22px}
 }
+
+/* ---------- 캡슐 상품 상세 (/capsule/{번호}/) ---------- */
+.cd-cat{margin:0;font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:.14em;color:var(--bronze-deep)}
+.cd-name{margin-top:10px;font-family:var(--font-kr);font-weight:700;font-size:28px;line-height:1.3;letter-spacing:-.01em;color:#1a1a1a;word-break:keep-all}
+.cd-sum{margin-top:10px;font-size:16px;font-weight:500;line-height:1.6;color:#5b4a3a;word-break:keep-all}
+.cd-sold{display:inline-block;margin-top:14px;padding:4px 10px 3px;border:1px solid var(--ink);font-family:var(--font-en);font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:.12em;color:var(--ink)}
+.cd-spec{margin-top:22px}
+.cd-spec dd .cd-dim{margin-left:8px;font-size:12.5px;font-weight:500;color:#8a7a6a}
+.cd-arr{font-family:var(--font-en)}
+
+/* 탭 / 앵커 */
+.cd-tabs{position:sticky;top:92px;z-index:35;display:flex;justify-content:center;margin-top:56px;border-top:1px solid #1a1a1a;border-bottom:1px solid #e5e5e5;background:#fff}
+.cd-tab{position:relative;display:block;padding:17px 48px 16px;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:#7a6a5a;transition:color .2s ease}
+.cd-tab + .cd-tab::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-6px;background:#e0dbd3}
+.cd-tab:hover{color:var(--ink)}
+.cd-tab.is-active{color:var(--ink);font-weight:700}
+.cd-tab.is-active::after{content:"";position:absolute;left:48px;right:48px;bottom:-1px;height:1.5px;background:var(--bronze)}
+.cd-tab:focus-visible{outline:2px solid var(--bronze);outline-offset:-4px}
+
+.cd-sec{scroll-margin-top:60px}
+.cd-blind{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cd-detail{max-width:1000px;margin:0 auto}
+.cd-detail img{display:block;width:100%;height:auto;margin:0}
+.cd-video{position:relative;width:100%;aspect-ratio:16/9;margin:24px 0 0;background:#000}
+.cd-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* 구매안내 (원본 카페24 상품 상세 하단 텍스트) */
+.cd-guide-sec{margin-top:56px}
+.cd-guide{border-top:1px solid #1a1a1a}
+.cd-guide-row{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid #ececec}
+.cd-guide-h{font-family:var(--font-en);font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.14em;color:var(--ink)}
+.cd-guide-h small{display:block;margin-top:4px;font-family:var(--font-kr);font-size:13px;font-weight:600;letter-spacing:0;color:var(--bronze-deep)}
+.cd-guide-body{min-width:0;font-size:14px;line-height:1.8;color:#444}
+.cd-guide-body p + p,.cd-guide-body p + ul,.cd-guide-body ul + p{margin-top:10px}
+.cd-guide-body strong{font-weight:700;color:#222}
+.cd-guide-list{list-style:none;margin:6px 0 0;padding:0}
+.cd-guide-list li{position:relative;padding-left:12px}
+.cd-guide-list li + li{margin-top:2px}
+.cd-guide-list li::before{content:"";position:absolute;left:0;top:.9em;width:5px;height:1px;background:var(--bronze)}
+.cd-guide-note{margin-top:12px;color:#555}
+.cd-guide-foot{margin-top:18px;font-size:13px;line-height:1.7;color:#8a8a8a}
+
+@media (max-width:960px){
+  .cd-name{margin-top:8px;font-size:22px}
+  .cd-sum{margin-top:8px;font-size:14.5px}
+  .cd-spec{margin-top:18px}
+  .cd-tabs{top:72px;margin-top:36px}
+  .cd-tab{padding:13px 30px 12px;font-size:14px}
+  .cd-tab.is-active::after{left:30px;right:30px}
+  .cd-sec{scroll-margin-top:48px}
+  .cd-guide-sec{margin-top:34px}
+  .cd-guide-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+  .cd-guide-body{font-size:13.5px}
+  .cd-video{margin-top:16px}
+}
