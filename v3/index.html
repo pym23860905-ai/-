@@ -49,7 +49,7 @@
 
 <!-- ============ 우측 가장자리 공식 채널 레일 — 유튜브 #AE4A44 · 네이버 블로그 #4A8766 저채도 뮤트 톤 (PC·모바일 공통 고정, PC 36px · MO 32px) ============ -->
 <nav class="sns-rail" aria-label="공식 채널">
-  <a class="sns-rail-btn sns-yt" href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg" target="_blank" rel="noopener" aria-label="유튜브 카이원 채널" title="유튜브 · All About Capsule 카이원">
+  <a class="sns-rail-btn sns-yt" href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts" target="_blank" rel="noopener" aria-label="유튜브 카이원 채널" title="유튜브 · All About Capsule 카이원">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9.1 6.7v10.6L18.5 12z" fill="#fff"/></svg>
   </a>
   <a class="sns-rail-btn sns-blog" href="https://blog.naver.com/zerom2023" target="_blank" rel="noopener" aria-label="네이버 블로그" title="네이버 블로그 · All About Capsule 카이원">
@@ -100,11 +100,10 @@
     <h1 class="t">커피를 원하는<br>모든 곳에, 코르도</h1>
     <p class="st">Beyond coffee.</p>
     <div class="btns">
-      <a class="btn btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdhQJ9-2guhjVakOfK_pIAfIMGsLm8C_cYq9hQJBvj8Fx1UPA/viewform" target="_blank" rel="noopener">무료 시음 신청</a>
+      <!-- 정식 khaiwon.co.kr 오픈 시 실제 코르도 상세페이지 URL로 교체 -->
+      <a class="btn btn-dark" href="https://pym23860905-ai.github.io/cordo-cataloge/" target="_blank" rel="noopener">코르도 상세보기</a>
       <button class="btn btn-line" type="button" data-open-dialog="dlg-business" aria-haspopup="dialog">매장 도입 알아보기</button>
     </div>
-    <!-- 정식 khaiwon.co.kr 오픈 시 실제 코르도 상세페이지 URL로 교체 -->
-    <p class="hero-more"><a class="hero-more-link" href="https://pym23860905-ai.github.io/cordo-cataloge/" target="_blank" rel="noopener">코르도 상세보기 <span class="arr" aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 
@@ -244,7 +243,7 @@
       <p class="f-tag">주식회사 카이원 · 상업용 캡슐커피머신 CORDO</p>
       <nav class="f-links" aria-label="채널 링크">
         <a href="https://pym23860905-ai.github.io/cordo-cataloge/" target="_blank" rel="noopener">37컷 웹 카탈로그</a>
-        <a href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts" target="_blank" rel="noopener">유튜브</a>
         <a href="https://blog.naver.com/zerom2023" target="_blank" rel="noopener">네이버 블로그</a>
       </nav>
     </div>
@@ -892,10 +891,10 @@
 </dialog>
 
 <!-- ============ 공식 채널(네이버 블로그·유튜브) 모바일 앱 연동 — 클릭 시 기기별 분기 ============
-     · 기본 href는 PC·SEO·공유·우클릭용 그대로 유지(blog.naver.com/zerom2023 · youtube.com/channel/...)
+     · 기본 href는 PC·SEO·공유·우클릭용 그대로 유지(blog.naver.com/zerom2023 · youtube.com/channel/.../shorts)
      · Android 일반 브라우저: intent:// 로 앱 직통 호출(미설치/차단 시 S.browser_fallback_url 로 m.* 자동 폴백)
      · Android 인앱 웹뷰(카카오·당근·피클 등, intent 미지원·window.open 차단): m.* 주소로 location.href 이동
-     · iOS / 기타 모바일: m.blog.naver.com/zerom2023 · m.youtube.com/channel/... 로 이동
+     · iOS / 기타 모바일: m.blog.naver.com/zerom2023 · m.youtube.com/channel/.../shorts 로 이동
      · PC: 가로채지 않음 — 기존 <a target="_blank"> 새 탭 동작 그대로 ============ -->
 <script>
 (function () {
@@ -907,9 +906,9 @@
       mobile: 'https://m.blog.naver.com/zerom2023'
     },
     {
-      match: /^https?:\/\/www\.youtube\.com\/channel\/UCwCC_gCP_E3mMhaMmYsiRcg\/?$/i,
-      intent: 'intent://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com%2Fchannel%2FUCwCC_gCP_E3mMhaMmYsiRcg;end',
-      mobile: 'https://m.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg'
+      match: /^https?:\/\/www\.youtube\.com\/channel\/UCwCC_gCP_E3mMhaMmYsiRcg\/shorts\/?$/i,
+      intent: 'intent://www.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com%2Fchannel%2FUCwCC_gCP_E3mMhaMmYsiRcg%2Fshorts;end',
+      mobile: 'https://m.youtube.com/channel/UCwCC_gCP_E3mMhaMmYsiRcg/shorts'
     }
   ];
   var ua = navigator.userAgent || '';

@@ -135,12 +135,7 @@ button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
 .s01 .t{font-size:3.35vw;line-height:1.32}
 .s01 .st{font-size:1.88vw;line-height:1.5;margin-top:1.66vw}
 .s01 .btns{margin-top:2.15vw;gap:.72vw}
-/* 01 · HERO — 버튼 줄 아래 '코르도 상세보기' (37컷 카탈로그 텍스트 링크) */
-.s01 .hero-more{margin-top:1.05vw}
-.hero-more-link{display:inline-flex;align-items:center;gap:.4em;padding:0 0 .34em;border-bottom:1px solid var(--line);font-family:var(--font-kr);font-weight:700;font-size:clamp(13px,1.08vw,20px);line-height:1.2;letter-spacing:.015em;color:var(--bronze-deep);white-space:nowrap;transition:color .2s ease,border-color .2s ease}
-.hero-more-link .arr{font-family:var(--font-en);font-weight:500;font-size:1.1em;line-height:1;transform:translateY(-1px)}
-.hero-more-link:hover{color:var(--ink);border-color:var(--bronze)}
-.hero-more-link:focus-visible{color:var(--ink);border-color:var(--bronze);outline:1px solid var(--bronze);outline-offset:4px}
+/* 01 · HERO — 버튼 2개(코르도 상세보기 · 매장 도입 알아보기) */
 
 /* ---------- 02 · 두 잔의 여유 ---------- */
 .s02 .copy{left:7.00%;top:24.85%}
@@ -258,8 +253,6 @@ html.doc-full .mobile-bar{display:none}
   .s01 .t{font-size:7.44vw;line-height:1.3}
   .s01 .st{margin-top:3.4vw}
   .s01 .btns{margin-top:4vw}
-  .s01 .hero-more{margin-top:.6vw}
-  .hero-more-link{gap:.3em;padding:2.4vw 0 1.1vw;font-size:clamp(12.5px,3.44vw,15px);letter-spacing:.01em}
 
   /* ---------- 02 · 두 잔의 여유 ---------- */
   .s02 .copy{left:7.4vw;top:9%}
