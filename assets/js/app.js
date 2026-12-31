@@ -39,6 +39,7 @@
     var links = $$('a', toc);
     var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
     var gnbLinks = $$('.gnb a[data-gnb]');
+    /* '/cordo/' = CORDO KR tab (CORDO EN tab is '/en/cordo/') */
     var gnbMap = { s01: '/cordo/', s02: '/cordo/', s03: '#s03', s04: '#s03', s05: '#s05', s06: '#s06', s07: '#s07', s08: '#s08' };
     var current = null;
 
