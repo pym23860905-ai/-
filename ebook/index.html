@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C1714">
+<title>CORDO 웹 카탈로그 9P</title>
+<link rel="canonical" href="https://khaiwon.co.kr/ebook/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CORDO 코르도 웹 카탈로그">
+<meta property="og:description" content="Beyond coffee. 카페 전용 대용량 캡슐커피머신 코르도 카탈로그">
+<meta property="og:image" content="https://khaiwon.co.kr/ebook/images/page-01.jpg">
+<meta property="og:image:width" content="1199">
+<meta property="og:image:height" content="1312">
+<meta property="og:url" content="https://khaiwon.co.kr/ebook/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CORDO 코르도 웹 카탈로그">
+<meta name="twitter:description" content="Beyond coffee. 카페 전용 대용량 캡슐커피머신 코르도 카탈로그">
+<meta name="twitter:image" content="https://khaiwon.co.kr/ebook/images/page-01.jpg">
+<style>
+  :root{
+    --paper:#ffffff;
+    --bg-1:#1a1512;
+    --bg-2:#121010;
+    --ink:#f5efe8;
+    --ink-soft:#b2a598;
+    --line:rgba(245,239,232,.13);
+    --gold:#c9a271;
+    --gold-soft:rgba(201,162,113,.18);
+    --bar:#1c1714;
+    --shadow-1:0 1px 1px rgba(0,0,0,.34), 0 8px 22px rgba(0,0,0,.42), 0 26px 54px rgba(0,0,0,.46);
+    --ui:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    --display:'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg-1:#171310; --bg-2:#100e0d; --bar:#1a1512; --ink:#f7f2ec; --ink-soft:#b8ab9e; --line:rgba(245,239,232,.14); --paper:#ffffff; }
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; margin:0; overflow:hidden; overscroll-behavior:none; }
+  body{
+    font-family:var(--ui); color:var(--ink);
+    background:var(--bar);
+    display:flex; flex-direction:column; height:100dvh;
+    transition:background-color .42s ease, color .42s ease;
+  }
+
+  /* ── toolbar ───────────────────────────────────────────── */
+  #bar{
+    flex:0 0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:calc(7px + env(safe-area-inset-top)) 12px 7px;
+    background:var(--bar);
+    background:color-mix(in srgb, var(--bar) 88%, transparent);
+    backdrop-filter:saturate(1.2) blur(14px); -webkit-backdrop-filter:saturate(1.2) blur(14px);
+    border-bottom:1px solid var(--line);
+    color:var(--ink);
+    position:relative; z-index:30;
+    transition:background-color .42s ease, border-color .42s ease, color .42s ease;
+  }
+  .brand{ display:flex; align-items:baseline; gap:8px; min-width:0; }
+  .wordmark{ font-family:var(--display); font-size:20px; letter-spacing:.20em; line-height:1; padding-left:.2em; }
+  .brand .sub{ font-size:9.5px; letter-spacing:.24em; color:var(--ink-soft); white-space:nowrap; }
+
+  .nav, .tools{ display:flex; align-items:center; gap:4px; }
+  .nav{ margin-left:auto; }
+  .tools{ margin-left:8px; }
+
+  button.ib{
+    -webkit-appearance:none; appearance:none; border:1px solid transparent; background:transparent;
+    color:var(--ink); width:36px; height:36px; border-radius:9px; display:grid; place-items:center;
+    cursor:pointer; padding:0; transition:background .16s ease, border-color .16s ease, color .16s ease, transform .12s ease;
+  }
+  button.ib:hover{ background:color-mix(in srgb, var(--ink) 12%, transparent); }
+  button.ib:active{ transform:scale(.94); }
+  button.ib:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  button.ib[disabled]{ opacity:.32; cursor:default; }
+  button.ib svg{ width:17px; height:17px; display:block; }
+  button.ib.on{ color:var(--gold); background:color-mix(in srgb, var(--gold) 18%, transparent); border-color:color-mix(in srgb, var(--gold) 34%, transparent); }
+
+  .pageno{
+    display:flex; align-items:center; gap:5px; padding:0 6px; height:36px;
+    border:1px solid var(--line); border-radius:9px; background:color-mix(in srgb, var(--ink) 9%, transparent); margin:0 4px;
+  }
+  .pageno input{
+    width:26px; border:0; background:transparent; color:var(--ink); font-family:var(--ui);
+    font-size:14px; font-weight:600; text-align:center; padding:0; font-variant-numeric:tabular-nums;
+  }
+  .pageno input:focus{ outline:none; }
+  .pageno .tot{ font-size:11.5px; color:var(--ink-soft); letter-spacing:.06em; white-space:nowrap; }
+
+  .zoomgroup{ display:flex; align-items:center; gap:2px; }
+  #zoomLabel{ font-size:11px; color:var(--ink-soft); width:38px; text-align:center; font-variant-numeric:tabular-nums; }
+  #btnZoomIn, #btnZoomOut{ width:31px; }
+
+  /* ── stage ─────────────────────────────────────────────── */
+  #stage{
+    position:relative; flex:1 1 auto; min-height:0; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    padding:16px 14px calc(18px + env(safe-area-inset-bottom));
+    touch-action:none;
+  }
+  /* ── page-matched backdrop: no seam between paper and screen ── */
+  #bg{ position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .bglayer{ position:absolute; inset:0; opacity:0; transition:opacity .42s ease; }
+  .bglayer.on{ opacity:1; }
+  .bglayer.top{ z-index:2; }
+  .bglayer .amb{
+    position:absolute; left:0; top:0; width:0; height:0;
+    background-position:center center; background-size:100% 100%; background-repeat:no-repeat;
+    filter:blur(44px) saturate(1.04) brightness(1.02);
+    opacity:.95;
+  }
+  #pan{ position:relative; z-index:1; will-change:transform; transition:transform .18s ease; }
+  #pan.dragging{ transition:none; }
+
+  #book{
+    position:relative; perspective:2000px;
+    display:flex; align-items:center; justify-content:center; gap:var(--gap, 8px);
+    transition:transform .3s cubic-bezier(.22,.7,.2,1);
+    transform-origin:center center;
+  }
+  .sheet{
+    position:relative; height:var(--sheetH, 600px); width:calc(var(--sheetH, 600px) * 0.913872);
+    background:var(--paper); border-radius:2px; overflow:hidden;
+    box-shadow:var(--shadow-1);
+  }
+  .sheet img{ display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none; }
+  .sheet::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(0,0,0,.055) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(0,0,0,.035) 100%);
+  }
+  #sheetL{ display:none; }
+  body.spread #sheetL{ display:block; }
+  body.spread-single #sheetR{ display:none; }
+  body.spread #sheetL::after{ background:linear-gradient(90deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 93%, rgba(0,0,0,.085) 100%); }
+  body.spread #sheetR::after{ background:linear-gradient(90deg, rgba(0,0,0,.085) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 95%, rgba(0,0,0,.05) 100%); }
+
+  /* flipping page */
+  .flipper{
+    position:absolute; z-index:20; transform-style:preserve-3d; backface-visibility:hidden;
+    background:#fff; box-shadow:0 18px 40px rgba(0,0,0,.18); overflow:hidden; border-radius:2px;
+    will-change:transform;
+  }
+  .flipper img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .flipper::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.06) 26%, rgba(0,0,0,0) 60%);
+    opacity:.55; transition:opacity .4s ease;
+  }
+  .flipper.turning{ animation:flipNext .62s cubic-bezier(.36,.06,.26,1) forwards; transform-origin:left center; }
+  .flipper.returning{ animation:flipPrev .62s cubic-bezier(.36,.06,.26,1) forwards; transform-origin:left center; }
+  @keyframes flipNext{
+    from{ transform:rotateY(0deg) skewY(0deg); }
+    45%{ box-shadow:0 26px 60px rgba(0,0,0,.28); }
+    to{ transform:rotateY(-102deg) skewY(-1.4deg); }
+  }
+  @keyframes flipPrev{
+    from{ transform:rotateY(-102deg) skewY(-1.4deg); }
+    to{ transform:rotateY(0deg) skewY(0deg); }
+  }
+
+  /* hint pills */
+  #hint{
+    position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+    display:flex; align-items:center; gap:8px; padding:7px 13px; border-radius:100px;
+    background:color-mix(in srgb, var(--bar) 84%, transparent); color:var(--ink); border:1px solid var(--line); font-size:11px; letter-spacing:.04em;
+    backdrop-filter:blur(8px); transition:opacity .5s ease, background-color .42s ease, color .42s ease; pointer-events:none; white-space:nowrap; z-index:15;
+  }
+  #hint.hide{ opacity:0; }
+  #hint svg{ width:13px; height:13px; }
+
+  /* ── thumbnails ────────────────────────────────────────── */
+  #thumbs{
+    position:fixed; inset:0; z-index:40; display:none; flex-direction:column;
+    background:var(--bg-1);
+    background:color-mix(in srgb, var(--bg-1) 92%, transparent);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  }
+  #thumbs.open{ display:flex; }
+  .th-head{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .th-head h2{ margin:0; font-size:13px; letter-spacing:.18em; font-weight:600; text-transform:uppercase; color:var(--ink-soft); }
+  .th-grid{
+    flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:14px;
+    padding:6px 16px calc(28px + env(safe-area-inset-bottom)); align-content:start;
+  }
+  .th{
+    position:relative; border:0; padding:0; background:transparent; cursor:pointer; text-align:left;
+    border-radius:2px;
+  }
+  .th .frame{
+    display:block; border-radius:2px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.10), 0 8px 18px rgba(0,0,0,.12);
+    border:2px solid transparent; transition:border-color .16s ease, transform .16s ease;
+    background:var(--paper); line-height:0;
+  }
+  .th img{ width:100%; height:auto; display:block; aspect-ratio:1199/1312; object-fit:cover; }
+  .th:hover .frame{ transform:translateY(-2px); }
+  .th.active .frame{ border-color:var(--gold); }
+  .th .cap{ display:flex; align-items:center; gap:5px; margin-top:6px; font-size:11px; color:var(--ink-soft); }
+  .th .cap b{ font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .th .star{ position:absolute; top:6px; right:6px; width:20px; height:20px; display:none; place-items:center;
+    background:rgba(255,255,255,.92); border-radius:50%; color:var(--gold); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .th.bookmarked .star{ display:grid; }
+  .th .star svg{ width:11px; height:11px; }
+
+  /* ── toast ─────────────────────────────────────────────── */
+  #toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
+    background:color-mix(in srgb, var(--bar) 92%, transparent); color:var(--ink); border:1px solid var(--line); font-size:12px; padding:9px 15px; border-radius:100px;
+    opacity:0; transition:opacity .22s ease, transform .22s ease; pointer-events:none; z-index:60; white-space:nowrap;
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ── sound toggle ────────────────────────────────────── */
+  #btnSound .slash{ display:none; }
+  #btnSound.off{ color:var(--ink-soft); opacity:.74; }
+  #btnSound.off .wave{ display:none; }
+  #btnSound.off .slash{ display:block; }
+
+  @media (max-width:759px){
+    #bar{
+      flex-wrap:nowrap; gap:0; min-height:42px;
+      padding:calc(2px + env(safe-area-inset-top)) 8px 2px;
+    }
+    .brand{ order:1; min-width:0; }
+    .wordmark{ font-size:14px; letter-spacing:.14em; }
+    .brand .sub{ display:none; }
+    .nav{ order:2; margin-left:auto; width:auto; gap:0; }
+    .tools{ order:3; margin-left:0; }
+    #btnFirst, #btnLast, .zoomgroup, #btnBookmark, #btnSpread{ display:none; }
+    button.ib{ width:32px; height:32px; border-radius:8px; }
+    button.ib svg{ width:16px; height:16px; }
+    .pageno{ height:30px; margin:0 3px; }
+    .pageno input{ width:20px; font-size:13px; }
+    .pageno .tot{ font-size:11px; }
+    #stage{ padding:0; }
+    .sheet{ border-radius:0; box-shadow:none; }
+    .sheet::after{ display:none; }
+    #hint{ bottom:calc(10px + env(safe-area-inset-bottom)); font-size:10px; padding:6px 11px; }
+    .th-grid{ grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:10px; padding:4px 10px calc(22px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width:400px){
+    #zoomLabel{ display:none; }
+  }
+  @media (min-width:760px){
+    #hint{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="bar">
+  <div class="brand"><span class="wordmark">CORDO</span><span class="sub">WEB CATALOG · 9P</span></div>
+
+  <div class="nav" role="group" aria-label="페이지 이동">
+    <button class="ib" id="btnFirst" title="처음" aria-label="처음">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 11 12l7 6M9 6l-7 6 7 6"/></svg>
+    </button>
+    <button class="ib" id="btnPrev" title="이전" aria-label="이전">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="pageno">
+      <input id="pageInput" type="text" inputmode="numeric" value="1" aria-label="현재 페이지" autocomplete="off">
+      <span class="tot">/ <span id="pageTotal">9</span></span>
+    </div>
+    <button class="ib" id="btnNext" title="다음" aria-label="다음">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="ib" id="btnLast" title="마지막" aria-label="마지막">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l7 6-7 6M15 6l7 6-7 6"/></svg>
+    </button>
+  </div>
+
+  <div class="tools" role="group" aria-label="보기 도구">
+    <button class="ib" id="btnSound" title="페이지 넘김 소리 끄기" aria-label="페이지 넘김 소리" aria-pressed="true">
+      <svg class="wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.6 6.8 9H3.6v6h3.2L11 18.4z"/><path d="M15.3 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+      <svg class="slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.6 6.8 9H3.6v6h3.2L11 18.4z"/><path d="M16.2 9.6l4.6 4.6M20.8 9.6l-4.6 4.6"/></svg>
+    </button>
+    <button class="ib" id="btnThumbs" title="썸네일" aria-label="썸네일 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+    </button>
+    <div class="zoomgroup">
+      <button class="ib" id="btnZoomOut" title="축소" aria-label="축소">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>
+      </button>
+      <span id="zoomLabel">100%</span>
+      <button class="ib" id="btnZoomIn" title="확대" aria-label="확대">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
+      </button>
+    </div>
+    <button class="ib" id="btnBookmark" title="북마크" aria-label="이 페이지 북마크">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6l2.55 5.24 5.75.82-4.17 4.05 1 5.72L12 16.7l-5.13 2.73 1-5.72L3.7 9.66l5.75-.82z"/></svg>
+    </button>
+    <button class="ib" id="btnSpread" title="양면 보기" aria-label="양면 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.2v15.6"/><rect x="2.8" y="4.2" width="9.2" height="15.6" rx="1"/><rect x="12" y="4.2" width="9.2" height="15.6" rx="1"/></svg>
+    </button>
+    <button class="ib" id="btnFull" title="전체화면" aria-label="전체화면">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="bg" aria-hidden="true">
+    <div class="bglayer" id="bgA"><div class="amb"></div></div>
+    <div class="bglayer" id="bgB"><div class="amb"></div></div>
+  </div>
+  <div id="pan">
+    <div id="book">
+      <div class="sheet" id="sheetL"><img id="imgL" alt=""></div>
+      <div class="sheet" id="sheetR"><img id="imgR" alt=""></div>
+    </div>
+  </div>
+  <div id="hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    <span>좌우로 밀어 넘기기</span>
+  </div>
+</main>
+
+<section id="thumbs" aria-label="썸네일 목록">
+  <div class="th-head">
+    <h2>Pages</h2>
+    <button class="ib" id="btnThumbClose" title="닫기" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="th-grid" id="thGrid"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DIR = 'images/';             // cafe24 upload folder
+  var EXT = 'jpg';
+  var COUNT = 9;
+  var NAMES = ['page-01','page-02','page-03','page-04','page-05','page-06','page-07','page-08','page-09'];
+  var TITLES = ['표지','핵심 기술','사용 방법','전용 캡슐','카페 음료','간편한 관리','활용 사례 · 공간','제품 사양','스타벅스 캡슐 카페'];
+  var AR = 1199 / 1312;
+
+  var stage = document.getElementById('stage');
+  var bgLayers = [document.getElementById('bgA'), document.getElementById('bgB')];
+  var pan = document.getElementById('pan');
+  var book = document.getElementById('book');
+  var sheetL = document.getElementById('sheetL');
+  var sheetR = document.getElementById('sheetR');
+  var imgL = document.getElementById('imgL');
+  var imgR = document.getElementById('imgR');
+  var pageInput = document.getElementById('pageInput');
+  var pageTotal = document.getElementById('pageTotal');
+  var zoomLabel = document.getElementById('zoomLabel');
+  var btnBookmark = document.getElementById('btnBookmark');
+  var btnSpread = document.getElementById('btnSpread');
+  var thumbPanel = document.getElementById('thumbs');
+  var thGrid = document.getElementById('thGrid');
+  var hint = document.getElementById('hint');
+  var toast = document.getElementById('toast');
+
+  var page = 0;              // 0-based index of the left (single) page
+  var spread = false;        // two-up
+  var zoom = 1;
+  var busy = false;
+  var marks = {};
+
+  /* ── storage helpers ─────────────────────────────────── */
+  function readJSON(store, key, fallback) {
+    try { var v = store.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function writeJSON(store, key, val) {
+    try { store.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  marks = readJSON(localStorage, 'cordo9.bookmarks', {}) || {};
+  if (!marks || typeof marks !== 'object') marks = {};
+
+  var saved = readJSON(sessionStorage, 'cordo9.view', null);
+  if (saved && typeof saved.page === 'number') page = Math.min(Math.max(saved.page, 0), COUNT - 1);
+  if (saved && typeof saved.spread === 'boolean') spread = saved.spread;
+  if (saved && typeof saved.zoom === 'number') zoom = Math.min(Math.max(saved.zoom, 1), 3);
+
+  /* ── helpers ─────────────────────────────────────────── */
+  function src(i) { return DIR + NAMES[i] + '.' + EXT; }
+  function isWide() { return window.innerWidth >= 760; }
+  function canSpread() { return isWide(); }
+  function lastStart() { return spread ? (COUNT % 2 ? COUNT - 1 : Math.max(0, COUNT - 2)) : COUNT - 1; }
+  function clampPage(p) {
+    if (spread) {
+      p = Math.min(Math.max(p, 0), COUNT - 1);
+      // spreads start on an even index; with an odd page count the final page stands alone
+      if (p % 2 !== 0 && p !== COUNT - 1) p -= 1;
+      return Math.max(p, 0);
+    }
+    return Math.min(Math.max(p, 0), COUNT - 1);
+  }
+  function toastMsg(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastMsg._t);
+    toastMsg._t = setTimeout(function () { toast.classList.remove('show'); }, 1500);
+  }
+
+  /* ── page-matched backdrop ───────────────────────────── */
+  /* top/bot = median RGB of the real top/bottom 3px of each page image.
+     bar = the page's own top colour, ink/gold/line follow its lightness. */
+  var PALETTE = [
+    /* 1 표지 */
+    { top:'#0E0B0B', bot:'#78665B', bar:'#0E0B0B', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#070606', flat:false },
+    /* 2 핵심 기술 */
+    { top:'#171312', bot:'#141311', bar:'#171312', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#0C0A09', flat:false },
+    /* 3 사용 방법 */
+    { top:'#171412', bot:'#28221E', bar:'#171412', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#0C0B09', flat:false },
+    /* 4 전용 캡슐 */
+    { top:'#211D1C', bot:'#403733', bar:'#211D1C', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#120F0F', flat:false },
+    /* 5 카페 음료 */
+    { top:'#3C2D22', bot:'#31251D', bar:'#3C2D22', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#211812', flat:false },
+    /* 6 간편한 관리 */
+    { top:'#070B10', bot:'#011732', bar:'#070B10', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#030608', flat:false },
+    /* 7 활용 사례 · 공간 */
+    { top:'#322415', bot:'#3D2B1A', bar:'#322415', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#1B130B', flat:false },
+    /* 8 제품 사양 */
+    { top:'#1E1916', bot:'#F5ECE5', bar:'#1E1916', ink:'#F5EFE8', soft:'#B7A99A', line:'rgba(245,239,232,0.13)', gold:'#C9A271', panel:'#100D0C', flat:false },
+    /* 9 스타벅스 캡슐 카페 */
+    { top:'#C6A587', bot:'#F0E2C7', bar:'#C6A587', ink:'#201812', soft:'#6B6255', line:'rgba(32,24,18,0.13)', gold:'#8A6430', panel:'#B8997D', flat:false }
+  ];
+
+  var activeLayer = 0;
+  var paintedPage = -1;
+  var sheetH = 600;
+  var gapPx = 0;
+
+  function applyTheme(pal) {
+    var r = document.documentElement.style;
+    r.setProperty('--ink', pal.ink);
+    r.setProperty('--ink-soft', pal.soft);
+    r.setProperty('--line', pal.line);
+    r.setProperty('--bar', pal.bar);
+    r.setProperty('--gold', pal.gold);
+    r.setProperty('--bg-1', pal.panel);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', pal.bar);
+  }
+
+  /* where the paper sits, in stage coordinates (no layout read → no flicker) */
+  function sheetBox() {
+    var cs = window.getComputedStyle(stage);
+    var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    var pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var cx = pl + (W - pl - pr) / 2;
+    var cy = pt + (H - pt - pb) / 2;
+    var unit = sheetH * zoom;
+    var single = document.body.classList.contains('spread-single');
+    var box;
+    if (spread && !single) {
+      var total = (sheetH * AR * 2 + gapPx) * zoom;
+      box = { x: cx - total / 2, y: cy - unit / 2, w: total, h: unit };
+    } else {
+      box = { x: cx - sheetH * AR * zoom / 2, y: cy - unit / 2, w: sheetH * AR * zoom, h: unit };
+    }
+    return box;
+  }
+
+  /* exact page colours above the paper's top edge and below its bottom edge */
+  function gradientFor(pal) {
+    var b = sheetBox();
+    var H = stage.clientHeight || 1;
+    var p0 = Math.max(0, Math.min(100, (b.y / H) * 100));
+    var p1 = Math.max(0, Math.min(100, ((b.y + b.h) / H) * 100));
+    if (p1 < p0) { var t = p0; p0 = p1; p1 = t; }
+    return 'linear-gradient(180deg,' + pal.top + ' 0%,' + pal.top + ' ' + p0.toFixed(2) + '%,' +
+      pal.bot + ' ' + p1.toFixed(2) + '%,' + pal.bot + ' 100%)';
+  }
+
+  /* the same page, blurred, exactly over the paper: soft bleed only, never darker */
+  function placeAmbient(layer) {
+    var a = layer.querySelector('.amb');
+    if (!a) return;
+    var b = sheetBox();
+    a.style.left = b.x.toFixed(2) + 'px';
+    a.style.top = b.y.toFixed(2) + 'px';
+    a.style.width = Math.max(0, b.w).toFixed(2) + 'px';
+    a.style.height = Math.max(0, b.h).toFixed(2) + 'px';
+  }
+
+  var bgTimer = null;
+
+  function paintBackdrop() {
+    var pal = PALETTE[page] || PALETTE[0];
+    if (paintedPage === page) {
+      for (var i = 0; i < bgLayers.length; i++) {
+        bgLayers[i].style.background = gradientFor(pal);
+        placeAmbient(bgLayers[i]);
+      }
+      return;
+    }
+    paintedPage = page;
+    var prev = bgLayers[activeLayer];
+    var next = bgLayers[1 - activeLayer];
+    var amb = next.querySelector('.amb');
+
+    next.style.background = gradientFor(pal);
+    if (amb) {
+      amb.style.display = pal.flat ? 'none' : 'block';
+      amb.style.backgroundImage = pal.flat ? 'none' : 'url("' + src(page) + '")';
+    }
+    placeAmbient(next);
+
+    if (bgTimer) { clearTimeout(bgTimer); bgTimer = null; }
+
+    // the new page fades in above the old one, so the screen never drops to a bare colour
+    next.classList.add('on');
+    next.classList.add('top');
+    next.style.transition = 'none';
+    next.style.opacity = '0';
+    void next.offsetWidth;
+    next.style.transition = '';
+    next.style.opacity = '1';
+
+    bgTimer = setTimeout(function () {
+      bgTimer = null;
+      prev.style.transition = 'none';
+      prev.style.opacity = '0';
+      prev.classList.remove('on');
+      prev.classList.remove('top');
+      void prev.offsetWidth;
+      prev.style.transition = '';
+      next.classList.remove('top');
+    }, 460);
+
+    activeLayer = 1 - activeLayer;
+    applyTheme(pal);
+  }
+
+  /* ── layout ──────────────────────────────────────────── */
+  function layout() {
+    var cs = window.getComputedStyle ? window.getComputedStyle(stage) : null;
+    var padL = cs ? parseFloat(cs.paddingLeft) || 0 : 14;
+    var padR = cs ? parseFloat(cs.paddingRight) || 0 : 14;
+    var padT = cs ? parseFloat(cs.paddingTop) || 0 : 14;
+    var padB = cs ? parseFloat(cs.paddingBottom) || 0 : 18;
+    var availW = stage.clientWidth - padL - padR - 2;
+    var availH = stage.clientHeight - padT - padB - 2;
+    var gap = spread ? (window.innerWidth < 760 ? 4 : 8) : 0;
+    var h;
+    if (spread) {
+      h = Math.min(availH, (availW - gap) / 2 / AR);
+    } else {
+      h = Math.min(availH, availW / AR);
+    }
+    h = Math.max(h, 180);
+    sheetH = h; gapPx = gap;
+    document.documentElement.style.setProperty('--sheetH', h + 'px');
+    document.documentElement.style.setProperty('--gap', gap + 'px');
+    paintBackdrop();
+  }
+
+  function applyZoom() {
+    zoomLabel.textContent = Math.round(zoom * 100) + '%';
+    book.style.transform = 'scale(' + zoom + ')';
+    if (zoom <= 1.001) { pan.style.transform = 'translate(0px, 0px)'; pan.dataset.tx = 0; pan.dataset.ty = 0; }
+    document.getElementById('btnZoomOut').disabled = zoom <= 1.001;
+    document.getElementById('btnZoomIn').disabled = zoom >= 3;
+    paintBackdrop();
+  }
+
+  /* ── rendering ───────────────────────────────────────── */
+  function render() {
+    if (spread) {
+      var a = page, b = Math.min(page + 1, COUNT - 1);
+      imgL.src = src(a); imgL.alt = (a + 1) + '페이지 ' + TITLES[a];
+      if (b !== a) { imgR.src = src(b); imgR.alt = (b + 1) + '페이지 ' + TITLES[b]; }
+      else { imgR.removeAttribute('src'); }
+      document.body.classList.toggle('spread-single', b === a);
+    } else {
+      imgR.src = src(page); imgR.alt = (page + 1) + '페이지 ' + TITLES[page];
+      imgL.removeAttribute('src');
+      document.body.classList.remove('spread-single');
+    }
+    paintBackdrop();
+    pageInput.value = String(page + 1);
+    document.getElementById('btnPrev').disabled = page <= 0;
+    document.getElementById('btnFirst').disabled = page <= 0;
+    document.getElementById('btnNext').disabled = page >= lastStart();
+    document.getElementById('btnLast').disabled = page >= lastStart();
+    btnBookmark.classList.toggle('on', !!marks[page]);
+    btnBookmark.style.color = marks[page] ? 'var(--gold)' : '';
+    paintThumbs();
+    writeJSON(sessionStorage, 'cordo9.view', { page: page, spread: spread, zoom: zoom });
+  }
+
+  function setPage(p) {
+    var np = clampPage(p);
+    if (np === page) { pageInput.value = String(page + 1); return; }
+    var sdir = np > page ? 1 : -1;
+    page = np;
+    render();
+    paperFlip(sdir);
+  }
+
+  /* ── page-flip sound : 제롬 카탈로그가 실제로 쓰는 책장 넘김음 ─────
+     제롬 카탈로그(sway2386.cafe24.com, FlipHTML5)가 페이지를 넘길 때 재생하는
+     실제 오디오(style/raw/flipsound.mp3 · 0.94초 · 모노 44.1kHz · 64kbps)를
+     base64로 인라인해, 별도 파일·경로 없이 어디서든 그대로 낸다. */
+  var SND_KEY = 'cordo9.sound';
+  var soundOn = true;
+  try { if (localStorage.getItem(SND_KEY) === '0') soundOn = false; } catch (e) {}
+
+  var FLIP_SND = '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8UM6gqPH1EEchCw3TVFe1ABts/JDuecaERV9zMSRV0JqZZERDQgk1EUBxlgZ9WY973m0GUgn9ZdH2TaJQcO5p6l0p3+qcg4ZqeUY+5GpXInBHYu1KzQ+ClLZFSqwq88zJtjlPnnc+/VWffyjXZmspUdD4PDbEpEIApuSQCUsK052dbFdFarGJvIiRHy3URaEcQ5Ez//7UMDBAApY3T3kjGtJe6knMGGZsXUl82Juu5bNItIY/pcOdyRyRFI7KS77ZjQS+bmv0kt/W3ahVeUHSNQ7Lki0zNKZeVY1vAYgqdt4dSIBMiW3uOEiEEMUgaxIjM99wwVkmUCRIFYQjwRmPmVc/lkeX5GZggDg3T7BX9vmIW10RbxPbzaEz3NCkZCSlWDuJEgkiKyE4XdjvFFCYosn1QipmZo4gGFJ9lcmS3WTLJUA1EiSRsyaDEiRKqeTSRLWpzUTiM8sij5kkFJb5zvWvJr/+1DAxYALiUVBxIxtqU4qaLxhjbREiRAKVVRxJKjp/I4dVMChMz/RxKf3mWJVMtW9q75VeXnP/M+ZI0duDToNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQwMsACuFJNaMMbYlvqKb4YY21AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIP/7UMDPAApk8SmjGMuAAAAlgAAAAAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAD/+1DA/4AAAAEsAAAAAAAAJYAAAAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAAPw4JAAAAAQ==';
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, flipBuf = null, bufAsked = false;
+  var elPool = [], elIdx = 0;
+  var VOL = 0.5;   // 제롬 카탈로그와 같은 음량(bgSoundVol 50%)
+
+  function sndDataURL() { return 'data:audio/mpeg;base64,' + FLIP_SND; }
+  function sndBuffer() {
+    try {
+      var bin = atob(FLIP_SND), n = bin.length, u8 = new Uint8Array(n);
+      for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+      return u8.buffer;
+    } catch (e) { return null; }
+  }
+  function ensurePool(n) {
+    while (elPool.length < n) {
+      try { var el = new Audio(sndDataURL()); el.preload = 'auto'; elPool.push(el); } catch (e) { break; }
+    }
+  }
+  function audioCtx() {
+    if (!AC) return null;
+    if (!actx) { try { actx = new AC(); } catch (e) { actx = null; return null; } }
+    if (actx.state === 'suspended' && actx.resume) { try { actx.resume(); } catch (e) {} }
+    if (!flipBuf && !bufAsked) {
+      bufAsked = true;
+      var raw = sndBuffer();
+      if (raw) {
+        try {
+          var p = actx.decodeAudioData(raw.slice(0), function (b) { flipBuf = b; }, function () {});
+          if (p && p.then) p.then(function (b) { flipBuf = b; }, function () {});
+        } catch (e) {}
+      }
+    }
+    return actx;
+  }
+  /* Web Audio가 막힌 브라우저용 <audio> 폴백 — 같은 base64를 재사용한다 */
+  function elPlay(rate) {
+    try {
+      ensurePool(3);
+      if (!elPool.length) return false;
+      var a = elPool[elIdx++ % elPool.length];
+      a.volume = VOL; a.playbackRate = rate;
+      try { a.currentTime = 0; } catch (e) {}
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 페이지를 넘길 때마다 실제 넘김 소리 재생 (뒤로 넘길 땐 살짝 낮게) */
+  function paperFlip(dir) {
+    if (!soundOn) return;
+    var rate = dir >= 0 ? 1 : 0.93;
+    var c = audioCtx();
+    if (c && flipBuf) {
+      try {
+        var src = c.createBufferSource(), g = c.createGain();
+        src.buffer = flipBuf;
+        src.playbackRate.value = rate;
+        g.gain.value = VOL;
+        src.connect(g); g.connect(c.destination);
+        src.start(0);
+        return;
+      } catch (e) {}
+    }
+    elPlay(rate);
+  }
+  /* 휴대폰은 첫 터치에서 오디오를 한 번 깨워야 이후 넘김 소리가 난다 */
+  var sndAwake = false;
+  function unlockAudio() {
+    if (sndAwake) return;
+    sndAwake = true;
+    audioCtx();
+    try {
+      ensurePool(3);                     // <audio> 요소 세 개를 미리 다 깨워 둔다
+      for (var i = 0; i < elPool.length; i++) {
+        (function (a) {
+          a.muted = true; a.volume = 0;
+          var pr = a.play();
+          var rel = function () { try { a.pause(); a.currentTime = 0; } catch (e) {} a.muted = false; a.volume = VOL; };
+          if (pr && pr.then) pr.then(rel, rel); else setTimeout(rel, 60);
+        })(elPool[i]);
+      }
+    } catch (e) {}
+  }
+
+  /* ── page turn ───────────────────────────────────────── */
+  function turn(dir) {
+    if (busy) return;
+    var target = clampPage(page + dir * (spread ? 2 : 1));
+    if (target === page) {
+      toastMsg(dir > 0 ? '마지막 페이지입니다' : '첫 페이지입니다');
+      return;
+    }
+    busy = true;
+    hideHint();
+    paperFlip(dir);
+
+    var outIdx = dir > 0 ? (spread ? Math.min(page + 1, COUNT - 1) : page) : target + (spread && !(target === COUNT - 1) ? 1 : 0);
+    if (dir < 0 && spread) outIdx = Math.min(target + 1, COUNT - 1);
+
+    var flip = document.createElement('div');
+    flip.className = 'flipper ' + (dir > 0 ? 'turning' : 'returning');
+    var im = document.createElement('img');
+    im.src = src(dir > 0 ? (spread ? Math.min(page + 1, COUNT - 1) : page) : outIdx);
+    im.alt = '';
+    flip.appendChild(im);
+
+    page = target;
+    render();
+
+    // position over the right-hand sheet (the only sheet when the final page stands alone)
+    var host = sheetR.offsetWidth ? sheetR : sheetL;
+    var w = host.offsetWidth, h = host.offsetHeight;
+    flip.style.width = w + 'px';
+    flip.style.height = h + 'px';
+    flip.style.left = (host.offsetLeft) + 'px';
+    flip.style.top = (host.offsetTop) + 'px';
+    book.appendChild(flip);
+
+    void flip.offsetWidth;
+    setTimeout(function () {
+      flip.style.transition = 'box-shadow .6s ease';
+      flip.style.boxShadow = '0 30px 70px rgba(0,0,0,.28)';
+    }, 40);
+
+    var done = function () {
+      if (flip.parentNode) flip.parentNode.removeChild(flip);
+      busy = false;
+    };
+    flip.addEventListener('animationend', done, { once: true });
+    setTimeout(done, 760);   // safety net
+  }
+
+  /* ── thumbnails ──────────────────────────────────────── */
+  function buildThumbs() {
+    var html = '';
+    for (var i = 0; i < COUNT; i++) {
+      html += '<button class="th" data-i="' + i + '" type="button">' +
+        '<span class="frame"><img loading="lazy" src="' + src(i) + '" alt="' + (i + 1) + '페이지 ' + TITLES[i] + '"></span>' +
+        '<span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8L3.6 9.5l5.8-.8z"/></svg></span>' +
+        '<span class="cap"><b>' + (i + 1) + '</b><span>' + TITLES[i] + '</span></span>' +
+        '</button>';
+    }
+    thGrid.innerHTML = html;
+  }
+  function paintThumbs() {
+    var nodes = thGrid.querySelectorAll('.th');
+    for (var i = 0; i < nodes.length; i++) {
+      var idx = Number(nodes[i].getAttribute('data-i'));
+      var active = spread ? (idx === page || idx === page + 1) : idx === page;
+      nodes[i].classList.toggle('active', active);
+      nodes[i].classList.toggle('bookmarked', !!marks[idx]);
+    }
+  }
+  function openThumbs() {
+    if (!thGrid.children.length) buildThumbs();
+    paintThumbs();
+    thumbPanel.classList.add('open');
+  }
+  function closeThumbs() { thumbPanel.classList.remove('open'); }
+
+  thGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.th') : null;
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-i'));
+    var tdir = clampPage(i) >= page ? 1 : -1;
+    page = clampPage(i);
+    render();
+    closeThumbs();
+    paperFlip(tdir);
+  });
+
+  /* ── hint ────────────────────────────────────────────── */
+  var hintTimer = setTimeout(hideHint, 5200);
+  function hideHint() { hint.classList.add('hide'); clearTimeout(hintTimer); }
+
+  /* ── zoom ────────────────────────────────────────────── */
+  function setZoom(z) {
+    zoom = Math.min(Math.max(Math.round(z * 100) / 100, 1), 3);
+    applyZoom();
+    writeJSON(sessionStorage, 'cordo9.view', { page: page, spread: spread, zoom: zoom });
+  }
+
+  /* ── bookmark ────────────────────────────────────────── */
+  function toggleBookmark() {
+    var key = String(page);
+    if (marks[key]) { delete marks[key]; toastMsg('북마크를 해제했습니다'); }
+    else { marks[key] = 1; toastMsg((page + 1) + '페이지를 북마크했습니다'); }
+    writeJSON(localStorage, 'cordo9.bookmarks', marks);
+    render();
+  }
+
+  /* ── spread ──────────────────────────────────────────── */
+  function setSpread(on) {
+    spread = !!on && canSpread();
+    document.body.classList.toggle('spread', spread);
+    btnSpread.classList.toggle('on', spread);
+    page = clampPage(page);
+    layout(); applyZoom(); render();
+  }
+
+  /* ── fullscreen ──────────────────────────────────────── */
+  function toggleFull() {
+    var el = document.documentElement;
+    var isFs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!isFs) {
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); }
+        catch (err) { toastMsg('이 화면에서는 전체화면을 쓸 수 없습니다'); }
+      } else toastMsg('이 화면에서는 전체화면을 쓸 수 없습니다');
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+
+  /* ── wiring ──────────────────────────────────────────── */
+  document.getElementById('btnNext').addEventListener('click', function () { turn(1); });
+  document.getElementById('btnPrev').addEventListener('click', function () { turn(-1); });
+  document.getElementById('btnFirst').addEventListener('click', function () { setPage(0); });
+  document.getElementById('btnLast').addEventListener('click', function () { setPage(lastStart()); });
+  document.getElementById('btnThumbs').addEventListener('click', function () {
+    if (thumbPanel.classList.contains('open')) closeThumbs(); else openThumbs();
+  });
+  document.getElementById('btnThumbClose').addEventListener('click', closeThumbs);
+  document.getElementById('btnZoomIn').addEventListener('click', function () { setZoom(zoom + 0.25); });
+  document.getElementById('btnZoomOut').addEventListener('click', function () { setZoom(zoom - 0.25); });
+  btnBookmark.addEventListener('click', toggleBookmark);
+  btnSpread.addEventListener('click', function () {
+    if (!canSpread()) { toastMsg('넓은 화면에서 양면 보기를 쓸 수 있습니다'); return; }
+    setSpread(!spread);
+  });
+  document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+  // sound toggle
+  var btnSound = document.getElementById('btnSound');
+  function paintSound() {
+    btnSound.classList.toggle('off', !soundOn);
+    btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    btnSound.title = soundOn ? '페이지 넘김 소리 끄기' : '페이지 넘김 소리 켜기';
+  }
+  btnSound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem(SND_KEY, soundOn ? '1' : '0'); } catch (e) {}
+    paintSound();
+    if (soundOn) paperFlip(1);
+  });
+  paintSound();
+
+  // 휴대폰은 첫 터치/클릭에서 오디오를 깨워야 이후 페이지 넘김 소리가 난다
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, unlockAudio, { passive: true });
+  });
+
+  pageInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var v = parseInt(pageInput.value, 10);
+      if (isNaN(v)) { pageInput.value = String(page + 1); return; }
+      setPage(v - 1);
+      pageInput.blur();
+    }
+  });
+  pageInput.addEventListener('blur', function () {
+    var v = parseInt(pageInput.value, 10);
+    if (isNaN(v) || v < 1 || v > COUNT) { pageInput.value = String(page + 1); return; }
+    setPage(v - 1);
+  });
+  pageInput.addEventListener('focus', function () { this.select(); });
+
+  // keyboard
+  window.addEventListener('keydown', function (e) {
+    if (e.target === pageInput) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); turn(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); turn(-1); }
+    else if (k === 'Home') { e.preventDefault(); setPage(0); }
+    else if (k === 'End') { e.preventDefault(); setPage(lastStart()); }
+    else if (k === '+' || k === '=') { e.preventDefault(); setZoom(zoom + 0.25); }
+    else if (k === '-') { e.preventDefault(); setZoom(zoom - 0.25); }
+    else if (k === 'Escape') { closeThumbs(); }
+    else if (k === 't' || k === 'T') { openThumbs(); }
+    else if (k === 'b' || k === 'B') { toggleBookmark(); }
+    else if (k === 's' || k === 'S') { if (canSpread()) setSpread(!spread); }
+    else if (k === 'f' || k === 'F') { toggleFull(); }
+  });
+
+  // swipe + pan
+  var startX = 0, startY = 0, dragging = false, moved = false, lastTX = 0, lastTY = 0;
+  function panTo(x, y) {
+    var maxX = Math.max(0, (book.offsetWidth * zoom - book.offsetWidth) / 2 + 40);
+    var maxY = Math.max(0, (book.offsetHeight * zoom - book.offsetHeight) / 2 + 40);
+    x = Math.max(-maxX, Math.min(maxX, x));
+    y = Math.max(-maxY, Math.min(maxY, y));
+    lastTX = x; lastTY = y;
+    pan.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('button')) return;
+    dragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    if (zoom > 1.001) { pan.classList.add('dragging'); try { stage.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+    if (zoom > 1.001) panTo(lastTX + dx, lastTY + dy);
+  });
+  stage.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    pan.classList.remove('dragging');
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (zoom > 1.001) return;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      turn(dx < 0 ? 1 : -1);                       // swipe
+      return;
+    }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {  // tap on the page edge
+      var rect = stage.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      if (x < rect.width * 0.16) turn(-1);
+      else if (x > rect.width * 0.84) turn(1);
+    }
+  });
+  stage.addEventListener('pointercancel', function () { dragging = false; pan.classList.remove('dragging'); });
+  stage.addEventListener('wheel', function (e) {
+    if (e.ctrlKey) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 0.15 : -0.15)); }
+  }, { passive: false });
+
+  // resize
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (spread && !canSpread()) { spread = false; document.body.classList.remove('spread'); btnSpread.classList.remove('on'); }
+      layout(); applyZoom(); render();
+    }, 120);
+  });
+
+  // init
+  pageTotal.textContent = String(COUNT);
+  document.getElementById('pageTotal').textContent = String(COUNT);
+  setSpread(spread && canSpread());
+  layout();
+  applyZoom();
+  render();
+  buildThumbs();
+
+  // preload neighbours
+  [page - 1, page + 1, page + 2].forEach(function (i) {
+    if (i >= 0 && i < COUNT) { var p = new Image(); p.src = src(i); }
+  });
+})();
+</script>
+</body>
+</html>
